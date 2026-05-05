@@ -219,7 +219,7 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
             >
               <Link
                 href="/collection"
-                className="group flex items-center gap-4 text-[10px] font-bold tracking-[0.2em] uppercase text-wood-dark border-b border-wood-dark/20 hover:border-wood-dark pb-2 transition-all duration-500"
+                className="group flex items-center gap-4 text-[10px] font-medium tracking-[0.2em] uppercase text-wood-dark border-b border-wood-dark/20 hover:border-wood-dark pb-2 transition-all duration-500"
               >
                 View Full Collection
                 <div className="h-6 w-6 rounded-full border border-wood-dark/20 flex items-center justify-center group-hover:bg-wood-dark group-hover:text-white transition-all duration-500">
@@ -245,7 +245,7 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
           <div className="mt-12 text-center">
             <Link
               href="/collection"
-              className="inline-flex items-center gap-3 px-10 py-5 rounded-[2rem] bg-background border border-wood-dark/10 hover:border-wood-dark/30 hover:shadow-2xl hover:shadow-wood-dark/5 transition-all duration-700 text-xs font-bold tracking-[0.2em] uppercase text-wood-dark"
+              className="inline-flex items-center gap-3 px-10 py-5 rounded-[2rem] bg-background border border-wood-dark/10 hover:border-wood-dark/30 hover:shadow-2xl hover:shadow-wood-dark/5 transition-all duration-700 text-xs font-medium tracking-[0.2em] uppercase text-wood-dark"
             >
               View All Products
             </Link>
@@ -280,20 +280,6 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
             </div>
             <div className="flex flex-col items-center space-y-3 group">
               <div className="w-14 h-14 flex items-center justify-center rounded-full bg-wood-light/10 border border-wood-light/20 text-wood-medium mb-1 group-hover:scale-110 group-hover:bg-wood-light/20 transition-all duration-500">
-                <HandSawIcon className="w-7 h-7" />
-              </div>
-              <h4 className="text-[9px] font-normal tracking-[0.3em] uppercase text-wood-dark">Local Mastery</h4>
-              <p className="text-[13px] text-wood-dark/60 font-normal leading-relaxed">Our artisans bring years of experience and a deep passion for woodwork to every piece.</p>
-            </div>
-            <div className="flex flex-col items-center space-y-3 group">
-              <div className="w-14 h-14 flex items-center justify-center rounded-full bg-wood-light/10 border border-wood-light/20 text-wood-medium mb-1 group-hover:scale-110 group-hover:bg-wood-light/20 transition-all duration-500">
-                <HandPlaneIcon className="w-7 h-7" />
-              </div>
-              <h4 className="text-[9px] font-normal tracking-[0.3em] uppercase text-wood-dark">Sustainable Heritage</h4>
-              <p className="text-[13px] text-wood-dark/60 font-normal leading-relaxed">We respect our natural resources by using sustainably sourced timber for long-lasting value.</p>
-            </div>
-            <div className="flex flex-col items-center space-y-3 group">
-              <div className="w-14 h-14 flex items-center justify-center rounded-full bg-wood-light/10 border border-wood-light/20 text-wood-medium mb-1 group-hover:scale-110 group-hover:bg-wood-light/20 transition-all duration-500">
                 <JointerIcon className="w-7 h-7" />
               </div>
               <h4 className="text-[9px] font-normal tracking-[0.3em] uppercase text-wood-dark">Modern Utility</h4>
@@ -305,13 +291,6 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
               </div>
               <h4 className="text-[9px] font-normal tracking-[0.3em] uppercase text-wood-dark">Made in Rwanda</h4>
               <p className="text-[13px] text-wood-dark/60 font-normal leading-relaxed">Proudly contributing to the local economy and showcasing Rwandan craftsmanship to the world.</p>
-            </div>
-            <div className="flex flex-col items-center space-y-3 group">
-              <div className="w-14 h-14 flex items-center justify-center rounded-full bg-wood-light/10 border border-wood-light/20 text-wood-medium mb-1 group-hover:scale-110 group-hover:bg-wood-light/20 transition-all duration-500">
-                <DropOilIcon className="w-7 h-7" />
-              </div>
-              <h4 className="text-[9px] font-normal tracking-[0.3em] uppercase text-wood-dark">Your Custom Space</h4>
-              <p className="text-[13px] text-wood-dark/60 font-normal leading-relaxed">We work closely with clients to create bespoke pieces that perfectly fit their unique vision.</p>
             </div>
           </div>
         </div>
@@ -325,7 +304,7 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
               <h2 className="text-xl md:text-2xl font-normal tracking-tighter leading-none text-wood-dark">Clients</h2>
             </div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button onClick={() => setIsTestimonialModalOpen(true)} className="rounded-2xl px-6 py-3 bg-wood-dark text-white font-bold text-sm tracking-widest uppercase shadow-xl shadow-wood-dark/10 hover:bg-wood-medium transition-all duration-300 h-auto">
+              <Button onClick={() => setIsTestimonialModalOpen(true)} className="rounded-2xl px-6 py-3 bg-wood-dark text-white font-medium text-sm tracking-widest uppercase shadow-xl shadow-wood-dark/10 hover:bg-wood-medium transition-all duration-300 h-auto">
                 Share a Review
               </Button>
             </motion.div>
@@ -363,7 +342,7 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
 
               <div className="flex flex-col sm:flex-row gap-5 pt-4">
                 <a href="mailto:woodersrwanda@gmail.com">
-                  <Button variant="outline" className="h-8 px-10 rounded-2xl border-wood-dark/10 text-wood-dark font-bold text-base tracking-widest uppercase hover:bg-wood-light/5 transition-all duration-500 w-full sm:w-auto">
+                  <Button variant="outline" className="h-8 px-10 rounded-2xl border-wood-dark/10 text-wood-dark font-medium text-base tracking-widest uppercase hover:bg-wood-light/5 transition-all duration-500 w-full sm:w-auto">
                     Email Inquiry
                   </Button>
                 </a>
@@ -375,7 +354,7 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1 }}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-8"
+              className="grid grid-cols-2 sm:grid-cols-2 gap-8"
             >
               <div className="p-8 rounded-3xl bg-wood-dark border border-wood-dark space-y-4 group hover:bg-wood-medium transition-all duration-500">
                 <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-all duration-500">
