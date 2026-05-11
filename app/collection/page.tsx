@@ -220,62 +220,62 @@ export default function Collection() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
-              className="max-w-xl"
+              className="max-w-2xl"
             >
-              <p className="text-wood-light font-normal tracking-[0.3em] uppercase text-[9px] mb-4">Full Collection</p>
-              <h1 className="text-2xl md:text-4xl font-normal tracking-tighter leading-[0.85] mb-6 text-wood-dark">
-                The <span className="text-wood-medium/40 font-brand">Collection</span>
+              <p className="text-wood-light font-semibold tracking-[0.2em] uppercase text-[10px] mb-6">Artisan Catalog</p>
+              <h1 className="text-4xl md:text-6xl font-serif font-medium tracking-tight leading-tight mb-8 text-wood-dark">
+                The <span className="italic font-normal text-wood-dark/40 italic">Collection</span>
               </h1>
-              <p className="text-muted-foreground text-lg leading-relaxed font-normal">
-                Browse our full range of handcrafted wood products. Filter by category or search by product name.
+              <p className="text-muted-foreground text-lg md:text-xl leading-relaxed font-light font-sans">
+                Browse our full range of handcrafted wood products, where Rwandan tradition meets modern living.
               </p>
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1 }}
-              className="flex flex-col gap-6 w-full md:w-auto items-end"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.2 }}
+              className="flex flex-col gap-8 w-full md:w-auto items-end"
             >
-              <div className="relative group w-full md:w-64 border-b border-wood-dark/20 pb-1.5">
-                <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-wood-dark/50 group-focus-within:text-wood-dark transition-colors" />
+              <div className="relative group w-full md:w-80 border-b-2 border-wood-light/30 focus-within:border-wood-dark transition-colors pb-2">
+                <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-4 w-4 text-wood-dark/40 group-focus-within:text-wood-dark transition-colors" />
                 <input
                   type="text"
                   placeholder="Search products..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  className="w-full pl-7 pr-7 py-1.5 bg-transparent focus:outline-none font-medium tracking-wide text-wood-dark text-sm placeholder:text-wood-dark/30"
+                  className="w-full pl-8 pr-8 py-2 bg-transparent focus:outline-none font-sans font-medium text-wood-dark text-sm placeholder:text-wood-dark/30"
                 />
                 {searchInput && (
                   <button
                     onClick={() => setSearchInput('')}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 text-wood-dark/50 hover:text-wood-dark"
+                    className="absolute right-0 top-1/2 -translate-y-1/2 text-wood-dark/40 hover:text-wood-dark transition-colors"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-4 w-4" />
                   </button>
                 )}
               </div>
 
               {/* Minimal Categories */}
-              <div className="flex gap-5 overflow-x-auto pb-1.5 scrollbar-hide no-scrollbar w-full md:justify-end">
+              <div className="flex gap-8 overflow-x-auto pb-2 scrollbar-hide no-scrollbar w-full md:justify-end">
                 {categoryNames.map((cat) => (
                   <button
                     key={cat}
                     onClick={() => handleCategoryChange(cat)}
-                    className={`whitespace-nowrap text-[9px] font-normal tracking-[0.2em] uppercase transition-all duration-500 relative py-1 ${
+                    className={`whitespace-nowrap text-[11px] font-bold tracking-[0.15em] uppercase transition-all duration-300 relative py-1 ${
                       activeCategory === cat
                         ? 'text-wood-dark'
-                        : 'text-wood-dark/40 hover:text-wood-dark/80'
+                        : 'text-wood-dark/40 hover:text-wood-dark'
                     }`}
                   >
                     {cat}
                     {activeCategory === cat && (
                       <motion.div 
                         layoutId="activeCategory"
-                        className="absolute bottom-0 left-0 right-0 h-px bg-wood-dark"
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-wood-light"
                       />
                     )}
                   </button>
@@ -286,7 +286,7 @@ export default function Collection() {
 
           {/* Product grid */}
           <div className={cn(
-            "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 md:gap-6 pt-12 transition-opacity duration-300",
+            "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-10 pt-12 transition-opacity duration-300",
             (isLoading && products.length === 0) || isPlaceholderData ? "opacity-50" : "opacity-100"
           )}>
             {isLoading && products.length === 0 ? (

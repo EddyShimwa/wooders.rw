@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Sniglet } from 'next/font/google'
+import { Inter, Cormorant_Garamond } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from 'next-themes'
 import { Toaster } from '@/components/ui/toaster'
@@ -15,11 +15,11 @@ const inter = Inter({
   display: 'swap',
 })
 
-const sniglet = Sniglet({
+const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  variable: '--font-sniglet',
+  variable: '--font-cormorant',
   display: 'swap',
-  weight: ['400', '800'],
+  weight: ['300', '400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
@@ -36,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${sniglet.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${cormorant.variable}`}>
+      <body className="font-sans antialiased text-charcoal">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

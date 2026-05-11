@@ -88,19 +88,18 @@ All colors MUST be HSL.
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tight;
-    font-family: var(--font-sniglet), cursive;
-    font-weight: 400;
+    @apply tracking-tight font-serif;
+    font-weight: 500;
   }
 
-  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
-  h2 { @apply text-3xl md:text-4xl lg:text-5xl; }
-  h3 { @apply text-2xl md:text-3xl; }
+  h1 { @apply text-4xl md:text-6xl lg:text-7xl leading-[1.1]; }
+  h2 { @apply text-3xl md:text-5xl lg:text-6xl leading-[1.2]; }
+  h3 { @apply text-2xl md:text-3xl lg:text-4xl; }
   h4 { @apply text-xl md:text-2xl; }
 
   html {
     scroll-behavior: smooth;
-    font-size: 15px;
+    font-size: 16px;
   }
   @screen md {
     html { font-size: 16px; }

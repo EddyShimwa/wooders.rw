@@ -296,107 +296,25 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
         </div>
       </section>
 
-      <section id="testimonials" className="py-12 lg:py-18 bg-[#faf9f6] relative overflow-hidden content-auto-section">
+      <section id="testimonials" className="py-32 lg:py-48 bg-[#fafafa] relative overflow-hidden">
         <div className="container mx-auto px-6 relative z-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8 max-w-7xl mx-auto text-center md:text-left">
-            <div className='flex '>
-              <h2 className="text-xl md:text-2xl mr-2 font-normal tracking-tighter leading-none text-wood-dark">Our trusted</h2>
-              <h2 className="text-xl md:text-2xl font-normal tracking-tighter leading-none text-wood-dark">Clients</h2>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-12 mb-20 max-w-7xl mx-auto">
+            <div className="text-center md:text-left">
+              <p className="text-wood-light font-semibold tracking-[0.3em] uppercase text-[10px] mb-6">
+                Client Stories
+              </p>
+              <h2 className="text-4xl md:text-5xl font-serif font-medium tracking-tight leading-tight text-wood-dark">
+                Trusted by Homes <br />& <span className="italic font-normal text-wood-dark/40 italic">Spaces</span>
+              </h2>
             </div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button onClick={() => setIsTestimonialModalOpen(true)} className="rounded-2xl px-6 py-3 bg-wood-dark text-white font-medium text-sm tracking-widest uppercase shadow-xl shadow-wood-dark/10 hover:bg-wood-medium transition-all duration-300 h-auto">
-                Share a Review
+              <Button onClick={() => setIsTestimonialModalOpen(true)} className="rounded-full px-10 py-6 bg-wood-dark text-white font-bold text-[11px] tracking-[0.2em] uppercase hover:bg-wood-medium transition-all duration-300 h-auto">
+                Share your Experience
               </Button>
             </motion.div>
           </div>
 
           <TestimonialsCarousel testimonials={initialTestimonials} isLoading={false} />
-        </div>
-      </section>
-
-      <section id="contact-cta" className="py-12  lg:py-32 bg-background border-t border-wood-light/5 relative overflow-hidden content-auto-section">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-wood-light/20 to-transparent" />
-        
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center max-w-7xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              className="space-y-10"
-            >
-              <div className="space-y-6">
-                <p className="text-wood-light font-normal tracking-[0.4em] uppercase text-[9px]">
-                  Get in Touch
-                </p>
-                <h2 className="text-2xl md:text-4xl lg:text-5xl font-brand font-normal tracking-tighter leading-[0.85] text-wood-dark">
-                  Ready to Transform <br />
-                  Your <span className="text-wood-medium/20">Space?</span>
-                </h2>
-                <p className="text-lg text-wood-dark/60 leading-relaxed font-normal max-w-xl">
-                  Whether it&apos;s a custom dining table or a full office fit-out, 
-                  we&apos;re here to bring your vision to life with Rwandan excellence.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-5 pt-4">
-                <a href="mailto:woodersrwanda@gmail.com">
-                  <Button variant="outline" className="h-8 px-10 rounded-2xl border-wood-dark/10 text-wood-dark font-medium text-base tracking-widest uppercase hover:bg-wood-light/5 transition-all duration-500 w-full sm:w-auto">
-                    Email Inquiry
-                  </Button>
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              className="grid grid-cols-2 sm:grid-cols-2 gap-8"
-            >
-              <div className="p-8 rounded-3xl bg-wood-dark border border-wood-dark space-y-4 group hover:bg-wood-medium transition-all duration-500">
-                <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-all duration-500">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-normal tracking-[0.2em] uppercase text-white/40 mb-1">Visit Us</h4>
-                  <p className="text-sm font-normal text-white leading-tight">Kigali, Rwanda</p>
-                </div>
-              </div>
-
-              <div className="p-8 rounded-3xl bg-wood-dark border border-wood-dark space-y-4 group hover:bg-wood-medium transition-all duration-500">
-                <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-all duration-500">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-normal tracking-[0.2em] uppercase text-white/40 mb-1">Email Us</h4>
-                  <p className="text-sm font-normal text-white leading-tight">woodersrwanda@gmail.com</p>
-                </div>
-              </div>
-
-              <div className="p-8 rounded-3xl bg-wood-dark border border-wood-dark space-y-4 group hover:bg-wood-medium transition-all duration-500">
-                <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-all duration-500">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-normal tracking-[0.2em] uppercase text-white/40 mb-1">Call Us</h4>
-                  <p className="text-sm font-normal text-white leading-tight">+250 780 609 878</p>
-                </div>
-              </div>
-
-              <div className="p-8 rounded-3xl bg-wood-dark border border-wood-dark space-y-4 group hover:bg-wood-medium transition-all duration-500">
-                <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-all duration-500">
-                  <Instagram className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-normal tracking-[0.2em] uppercase text-white/40 mb-1">Follow Us</h4>
-                  <p className="text-sm font-normal text-white leading-tight">@wooders_rw</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
         </div>
       </section>
 

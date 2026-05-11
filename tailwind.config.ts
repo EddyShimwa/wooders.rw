@@ -19,10 +19,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-sniglet)', 'Sniglet', 'var(--font-inter)', 'Inter', 'sans-serif'],
-        serif: ['var(--font-sniglet)', 'Sniglet', 'serif'],
-        display: ['var(--font-sniglet)', 'Sniglet', 'serif'],
-        brand: ['var(--font-sniglet)', 'Sniglet', 'cursive'],
+        sans: ['var(--font-inter)', 'Inter', 'sans-serif'],
+        serif: ['var(--font-cormorant)', 'Cormorant Garamond', 'serif'],
+        display: ['var(--font-cormorant)', 'Cormorant Garamond', 'serif'],
+        brand: ['var(--font-cormorant)', 'Cormorant Garamond', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

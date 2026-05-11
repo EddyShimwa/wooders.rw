@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { label: "Collection", href: "/collection" },
   { label: "About", href: "/#about" },
   { label: "Reviews", href: "/#testimonials" },
-  { label: "Contact", href: "/#contact-cta" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const Header = () => {
@@ -127,19 +127,19 @@ export const Header = () => {
               </motion.div>
             </button>
 
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-2">
               {NAV_ITEMS.map((item) => (
                 <button
                   key={item.href}
                   onClick={() => handleNavClick(item.href)}
-                  className={`px-4 py-2 text-[13px] font-normal tracking-tight rounded-full transition-all duration-200 ${
+                  className={`px-5 py-2 text-[12px] font-bold tracking-[0.1em] uppercase rounded-full transition-all duration-300 ${
                     isItemActive(item.href)
                       ? hasSolidHeader
-                        ? "bg-[hsl(var(--wood-medium))]/10 text-[hsl(var(--wood-dark))]"
-                        : "bg-white/20 text-white"
+                        ? "bg-wood-dark text-white"
+                        : "bg-white text-wood-dark"
                       : hasSolidHeader
-                        ? "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                        : "text-white/80 hover:text-white hover:bg-white/10"
+                        ? "text-wood-dark/60 hover:text-wood-dark hover:bg-wood-dark/5"
+                        : "text-white/70 hover:text-white hover:bg-white/10"
                   }`}
                 >
                   {item.label}

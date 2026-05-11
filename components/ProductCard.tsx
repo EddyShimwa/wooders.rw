@@ -46,17 +46,21 @@ export const ProductCard = memo(({ product, isInWishlist, onToggleWishlist, onPr
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5 px-1">
+      <div className="flex flex-col gap-3 px-1 mt-2">
         <div className="flex items-center justify-between">
-          <span className="text-[8px] font-normal tracking-[0.25em] uppercase text-wood-light/80">{product.category}</span>
-          <span className="text-[12px] font-normal text-wood-dark">
-            <span className="text-[8px] text-wood-medium/50 mr-0.5">RWF</span>
+          <span className="text-[10px] font-bold tracking-[0.15em] uppercase text-wood-light">{product.category}</span>
+          <span className="text-[14px] font-medium text-wood-dark">
+            <span className="text-[10px] text-wood-medium/50 mr-1">RWF</span>
             {product.price?.toLocaleString()}
           </span>
         </div>
-        <div>
-          <h3 className="text-sm md:text-base font-normal tracking-tight text-wood-dark group-hover:text-wood-light transition-colors duration-500 leading-tight">{product.name}</h3>
-          <p className="text-[11px] text-wood-dark/50 mt-1 line-clamp-2 font-normal leading-relaxed">{product.description}</p>
+        <div className="space-y-1">
+          <h3 className="text-xl md:text-2xl font-serif font-medium tracking-tight text-wood-dark group-hover:text-wood-light transition-colors duration-500 leading-tight">
+            {product.name}
+          </h3>
+          <p className="text-[13px] text-wood-dark/50 line-clamp-2 font-light leading-relaxed font-sans">
+            {product.description}
+          </p>
         </div>
       </div>
     </div>
