@@ -93,7 +93,7 @@ export function ProductLightbox({ product, isOpen, onClose, allProducts = [], on
             {/* Image */}
             <div className="relative w-full aspect-[4/3] sm:aspect-[3/2] rounded-2xl overflow-hidden bg-white/5">
               <Image
-                src={product.image}
+                src={product.image || '/placeholder.svg'}
                 alt={product.name}
                 fill
                 className={`object-contain transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}

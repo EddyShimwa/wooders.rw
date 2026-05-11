@@ -20,7 +20,7 @@ export const ProductCard = memo(({ product, isInWishlist, onToggleWishlist, onPr
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-muted/20">
         <Image
-          src={product.image}
+          src={product.image || '/placeholder.svg'}
           alt={product.name}
           fill
           className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"

@@ -307,11 +307,9 @@ export default function HomeClient({ initialCategories, initialHero, initialTest
                 Trusted by Homes <br />& <span className="italic font-normal text-wood-dark/40 italic">Spaces</span>
               </h2>
             </div>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button onClick={() => setIsTestimonialModalOpen(true)} className="rounded-full px-10 py-6 bg-wood-dark text-white font-bold text-[11px] tracking-[0.2em] uppercase hover:bg-wood-medium transition-all duration-300 h-auto">
-                Share your Experience
-              </Button>
-            </motion.div>
+            <Button onClick={() => setIsTestimonialModalOpen(true)} className="rounded-full px-10 py-6 bg-wood-dark text-white font-bold text-[11px] tracking-[0.2em] uppercase hover:bg-wood-medium transition-all duration-300 h-auto">
+              Share your Experience
+            </Button>
           </div>
 
           <TestimonialsCarousel testimonials={initialTestimonials} isLoading={false} />
