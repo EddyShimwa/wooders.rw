@@ -8,7 +8,7 @@ import { Header } from '@/components/Header'
 import { ProductCard } from '@/components/ProductCard'
 import { Product, PaginatedResponse } from '@/types/product'
 import { Category } from '@/types/category'
-import { Search, X, Play } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import { LoadingLogo } from '@/components/ui/LoadingLogo'
 import { ProductCardSkeleton } from '@/components/ui/ProductCardSkeleton'
 import { HandSawIcon } from '@/components/icons/WoodworkingIcons'
@@ -213,7 +213,7 @@ export default function Collection() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="legacy-light min-h-screen bg-background">
       <Header />
 
       <section className="pt-40 pb-20 relative">

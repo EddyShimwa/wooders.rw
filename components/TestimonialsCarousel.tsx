@@ -1,21 +1,26 @@
 'use client'
 
-import { Testimonial } from '@/types/testimonial'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import Image from 'next/image'
-import { Star, Quote } from 'lucide-react'
+import { Star } from 'lucide-react'
+import { Testimonial } from '@/types/testimonial'
 
 interface TestimonialsCarouselProps {
   testimonials: Testimonial[]
   isLoading?: boolean
 }
 
-export function TestimonialsCarousel({ testimonials, isLoading = false }: TestimonialsCarouselProps) {
+export function TestimonialsCarousel({
+  testimonials,
+  isLoading = false,
+}: TestimonialsCarouselProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto py-16 px-4">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="bg-white p-8 rounded-3xl border border-wood-light/10 h-64 animate-pulse" />
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="h-56 animate-pulse border border-border bg-void-raised"
+          />
         ))}
       </div>
     )
@@ -23,73 +28,56 @@ export function TestimonialsCarousel({ testimonials, isLoading = false }: Testim
 
   if (!testimonials || testimonials.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center max-w-2xl mx-auto py-24 px-6 text-center space-y-6">
-        <div className="bg-wood-light/10 p-6 rounded-full">
-          <Quote className="h-10 w-10 text-wood-light/40" />
-        </div>
-        <div className="space-y-2">
-          <h3 className="text-2xl font-serif text-wood-dark">No reviews yet</h3>
-          <p className="text-muted-foreground text-sm">We are actively gathering beautiful feedback from our customers. Check back soon!</p>
-        </div>
+      <div className="flex min-h-[14rem] max-w-xl flex-col justify-end border border-dashed border-border/70 p-8">
+        <p className="text-base font-medium text-ink">No reviews published yet</p>
+        <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-ink-soft">
+          Reviews appear here once a customer sends one and we approve it. If you
+          have bought from us, yours can be the first.
+        </p>
       </div>
     )
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {testimonials.map((testimonial) => (
-        <div 
-          key={testimonial._id || testimonial.id}
-          className="flex flex-col h-full bg-white p-8 rounded-[2rem] border border-wood-light/10 shadow-sm hover:shadow-xl hover:shadow-wood-dark/5 transition-all duration-300"
-        >
-          <div className="flex gap-1 mb-6">
-            {[...Array(5)].map((_, i) => (
-              <Star
-                key={i}
-                className={`h-4 w-4 ${
-                  (testimonial.rating || 5) > i
-                    ? 'fill-amber-400 text-amber-400'
-                    : 'text-wood-dark/10'
-                }`}
-              />
-            ))}
-          </div>
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {testimonials.map((t) => {
+        const rating = t.rating || 5
+        return (
+          <figure
+            key={t._id || t.id}
+            className="vitrine flex h-full flex-col p-7"
+          >
+            <div className="flex gap-1" aria-label={`${rating} out of 5`}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star
+                  key={i}
+                  aria-hidden="true"
+                  className={`h-3.5 w-3.5 ${
+                    rating > i ? 'fill-nebula text-nebula' : 'text-border'
+                  }`}
+                />
+              ))}
+            </div>
 
-          <p className="flex-grow font-sans text-base text-wood-dark/80 leading-relaxed mb-8 italic">
-            &ldquo;{testimonial.feedback}&rdquo;
-          </p>
+            <blockquote className="mt-6 flex-grow text-[15px] leading-relaxed text-ink-soft">
+              {t.feedback}
+            </blockquote>
 
-          <div className="flex items-center gap-4 pt-6 border-t border-wood-light/5">
-            <Avatar className="h-12 w-12 border-2 border-wood-light/20">
-              {testimonial.photo ? (
-                <div className="relative w-full h-full">
-                  <Image 
-                    src={testimonial.photo} 
-                    alt={testimonial.name} 
-                    fill 
-                    className="object-cover" 
-                    sizes="48px"
-                  />
-                </div>
+            <figcaption className="mt-7 flex items-center gap-3 border-t border-border pt-5">
+              {t.photo ? (
+                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-border">
+                  <Image src={t.photo} alt="" fill className="object-cover" />
+                </span>
               ) : (
-                <AvatarFallback className="bg-wood-light/10 text-wood-dark font-serif">
-                  {testimonial.name.charAt(0)}
-                </AvatarFallback>
-              )}
-            </Avatar>
-            <div>
-              <span className="block font-sans font-bold tracking-widest uppercase text-[10px] text-wood-dark">
-                {testimonial.name}
-              </span>
-              {testimonial.product && (
-                <span className="block text-[11px] text-wood-medium mt-0.5">
-                  Verified Buyer
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-[11px] font-medium text-ink-soft">
+                  {t.name?.charAt(0).toUpperCase()}
                 </span>
               )}
-            </div>
-          </div>
-        </div>
-      ))}
+              <span className="text-sm font-medium text-ink">{t.name}</span>
+            </figcaption>
+          </figure>
+        )
+      })}
     </div>
   )
 }

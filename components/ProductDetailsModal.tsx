@@ -47,7 +47,7 @@ export const ProductDetailsModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[950px] p-0 overflow-hidden border-none bg-cream dark:bg-charcoal sculpted transition-smooth">
+      <DialogContent className="legacy-light sm:max-w-[950px] p-0 overflow-hidden border-none bg-cream sculpted transition-smooth">
         <button
           onClick={onClose}
           className="absolute right-6 top-6 z-50 h-10 w-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-wood-dark transition-all duration-300 group"

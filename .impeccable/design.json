@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-23T00:00:00.000Z",
+  "title": "Design System: Wooders Rwanda",
+  "extensions": {
+    "colorMeta": {
+      "void": {
+        "role": "neutral",
+        "displayName": "Void",
+        "canonical": "hsl(225 30% 4%)",
+        "tonalRamp": ["hsl(225 30% 3%)", "hsl(225 30% 4%)", "hsl(225 26% 7%)", "hsl(225 24% 10%)", "hsl(225 22% 14%)", "hsl(225 20% 22%)", "hsl(222 18% 40%)", "hsl(220 16% 62%)"]
+      },
+      "void-raised": {
+        "role": "neutral",
+        "displayName": "Void Raised",
+        "canonical": "hsl(225 26% 7%)",
+        "tonalRamp": ["hsl(225 26% 4%)", "hsl(225 26% 7%)", "hsl(225 26% 11%)", "hsl(225 26% 16%)", "hsl(225 24% 26%)", "hsl(224 22% 40%)", "hsl(222 20% 62%)", "hsl(220 18% 84%)"]
+      },
+      "void-plinth": {
+        "role": "neutral",
+        "displayName": "Void Plinth",
+        "canonical": "hsl(225 24% 10%)",
+        "tonalRamp": ["hsl(225 24% 5%)", "hsl(225 24% 10%)", "hsl(225 24% 15%)", "hsl(225 24% 22%)", "hsl(225 22% 34%)", "hsl(224 20% 48%)", "hsl(222 18% 68%)", "hsl(220 16% 88%)"]
+      },
+      "nebula": {
+        "role": "primary",
+        "displayName": "Nebula Blue",
+        "canonical": "hsl(208 100% 62%)",
+        "tonalRamp": ["hsl(208 100% 16%)", "hsl(208 100% 26%)", "hsl(208 100% 36%)", "hsl(208 100% 46%)", "hsl(208 100% 62%)", "hsl(208 100% 72%)", "hsl(208 100% 84%)", "hsl(208 100% 94%)"]
+      },
+      "nebula-deep": {
+        "role": "primary",
+        "displayName": "Nebula Deep",
+        "canonical": "hsl(214 92% 46%)",
+        "tonalRamp": ["hsl(214 92% 14%)", "hsl(214 92% 22%)", "hsl(214 92% 32%)", "hsl(214 92% 46%)", "hsl(214 92% 58%)", "hsl(214 92% 70%)", "hsl(214 92% 82%)", "hsl(214 92% 93%)"]
+      },
+      "nebula-dim": {
+        "role": "primary",
+        "displayName": "Nebula Dim",
+        "canonical": "hsl(210 40% 30%)",
+        "tonalRamp": ["hsl(210 40% 12%)", "hsl(210 40% 20%)", "hsl(210 40% 30%)", "hsl(210 40% 40%)", "hsl(210 40% 52%)", "hsl(210 40% 66%)", "hsl(210 40% 80%)", "hsl(210 40% 93%)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink (Pure White)",
+        "canonical": "hsl(0 0% 100%)",
+        "tonalRamp": ["hsl(0 0% 15%)", "hsl(0 0% 28%)", "hsl(0 0% 42%)", "hsl(0 0% 56%)", "hsl(0 0% 70%)", "hsl(0 0% 82%)", "hsl(0 0% 92%)", "hsl(0 0% 100%)"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "hsl(218 22% 74%)",
+        "tonalRamp": ["hsl(218 22% 15%)", "hsl(218 22% 26%)", "hsl(218 22% 38%)", "hsl(218 22% 50%)", "hsl(218 22% 62%)", "hsl(218 22% 74%)", "hsl(218 22% 86%)", "hsl(218 22% 95%)"]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "hsl(218 18% 56%)",
+        "tonalRamp": ["hsl(218 18% 15%)", "hsl(218 18% 25%)", "hsl(218 18% 36%)", "hsl(218 18% 46%)", "hsl(218 18% 56%)", "hsl(218 18% 70%)", "hsl(218 18% 84%)", "hsl(218 18% 95%)"]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "hsl(218 30% 18%)",
+        "tonalRamp": ["hsl(218 30% 8%)", "hsl(218 30% 13%)", "hsl(218 30% 18%)", "hsl(218 30% 26%)", "hsl(218 30% 38%)", "hsl(218 30% 54%)", "hsl(218 30% 72%)", "hsl(218 30% 92%)"]
+      },
+      "surface-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Surface",
+        "canonical": "hsl(225 22% 14%)",
+        "tonalRamp": ["hsl(225 22% 6%)", "hsl(225 22% 10%)", "hsl(225 22% 14%)", "hsl(225 22% 22%)", "hsl(225 22% 34%)", "hsl(225 22% 50%)", "hsl(225 22% 70%)", "hsl(225 22% 91%)"]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Muted Surface",
+        "canonical": "hsl(225 22% 13%)",
+        "tonalRamp": ["hsl(225 22% 6%)", "hsl(225 22% 9%)", "hsl(225 22% 13%)", "hsl(225 22% 20%)", "hsl(225 22% 32%)", "hsl(225 22% 48%)", "hsl(225 22% 68%)", "hsl(225 22% 90%)"]
+      },
+      "destructive": {
+        "role": "tertiary",
+        "displayName": "Alarm Red",
+        "canonical": "hsl(2 76% 58%)",
+        "tonalRamp": ["hsl(2 76% 16%)", "hsl(2 76% 26%)", "hsl(2 76% 36%)", "hsl(2 76% 46%)", "hsl(2 76% 58%)", "hsl(2 76% 70%)", "hsl(2 76% 83%)", "hsl(2 76% 94%)"]
+      },
+      "rule": {
+        "role": "primary",
+        "displayName": "Nebula Rule",
+        "canonical": "hsl(208 60% 62% / 0.22)",
+        "tonalRamp": ["hsl(208 60% 62% / 0.06)", "hsl(208 60% 62% / 0.12)", "hsl(208 60% 62% / 0.22)", "hsl(208 60% 62% / 0.34)", "hsl(208 60% 62% / 0.48)", "hsl(208 60% 62% / 0.64)", "hsl(208 60% 62% / 0.82)", "hsl(208 60% 62% / 1)"]
+      },
+      "rule-strong": {
+        "role": "primary",
+        "displayName": "Nebula Rule Strong",
+        "canonical": "hsl(208 90% 64% / 0.45)",
+        "tonalRamp": ["hsl(208 90% 64% / 0.08)", "hsl(208 90% 64% / 0.16)", "hsl(208 90% 64% / 0.28)", "hsl(208 90% 64% / 0.45)", "hsl(208 90% 64% / 0.6)", "hsl(208 90% 64% / 0.74)", "hsl(208 90% 64% / 0.88)", "hsl(208 90% 64% / 1)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Act I headline and act titles. Archivo driven to wdth 112 via .font-display; never a size change alone." },
+      "headline": { "displayName": "Headline", "purpose": "Act II-V section titles." },
+      "title": { "displayName": "Title", "purpose": "Studio-fact terms and panel sub-headings." },
+      "body": { "displayName": "Body", "purpose": "All prose, capped at 54-60ch." },
+      "label": { "displayName": "Label", "purpose": "Nav items, buttons, inline links. Sentence case, never uppercase." },
+      "instrument": { "displayName": "Instrument", "purpose": "Martian Mono, measurement only: RWF prices, piece and slot counts, act index, phone number, year." }
+    },
+    "shadows": [
+      { "name": "lift-1", "value": "0 2px 6px -1px hsl(225 40% 1% / 0.7)", "purpose": "Specimen card at rest; separates the frame from the ground." },
+      { "name": "lift-2", "value": "0 18px 40px -12px hsl(225 40% 1% / 0.85)", "purpose": "Card hover, vitrine panel, floating WhatsApp entry point." },
+      { "name": "lift-3", "value": "0 40px 90px -24px hsl(225 40% 1% / 0.9)", "purpose": "The single hero specimen. One element per viewport earns this." }
+    ],
+    "motion": [
+      { "name": "ease-settle", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The system's only easing. Fast departure, long settle. 500ms for colour, 700ms for shadow/rim, 1000ms for image scale and brightness." },
+      { "name": "fade-in", "value": "fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "Entry for elements outside the scroll stage." },
+      { "name": "specimen-settle-spring", "value": "spring(stiffness 110, damping 18)", "purpose": "Pointer-tracked hero specimen tilt, +/-7deg X and +/-10deg Y through a 1200px perspective." },
+      { "name": "assembly-spring", "value": "spring(stiffness 80, damping 24, mass 0.6)", "purpose": "Scroll value driving Act II pieces from z -420px and y 70px into place, staggered by index mod 4." },
+      { "name": "reduced-motion-floor", "value": "animation-duration: 0.01ms; transition-duration: 0.01ms", "purpose": "Global reduced-motion clamp; the stage also un-pins entirely." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1440px" },
+      { "name": "rail", "value": "1620px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one committing action on a surface: white on void, turning into instrument light on hover.",
+      "html": "<button class=\"ds-btn-primary\">Explore the collection<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"></line><polyline points=\"7 7 17 7 17 17\"></polyline></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.75rem; height: 3rem; padding: 0 2rem; border: none; border-radius: 0; background: hsl(0 0% 100%); color: hsl(225 30% 4%); font-family: var(--font-archivo), ui-sans-serif, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: background-color 500ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary svg { width: 1rem; height: 1rem; transition: transform 500ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: hsl(208 100% 62%); } .ds-btn-primary:hover svg { transform: translate(2px, -2px); } .ds-btn-primary:focus-visible { outline: 2px solid hsl(208 100% 62%); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The secondary path, drawn as a hairline rectangle that picks up instrument light on hover.",
+      "html": "<button class=\"ds-btn-ghost\">Ask us on WhatsApp</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; height: 3rem; padding: 0 1.75rem; border: 1px solid hsl(218 30% 18%); border-radius: 0; background: transparent; color: hsl(218 22% 74%); font-family: var(--font-archivo), ui-sans-serif, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: color 500ms cubic-bezier(0.16,1,0.3,1), border-color 500ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { border-color: hsl(208 100% 62%); color: hsl(0 0% 100%); } .ds-btn-ghost:focus-visible { outline: 2px solid hsl(208 100% 62%); outline-offset: 3px; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "A 40px bordered square for single-glyph actions: menu, social, wishlist.",
+      "html": "<button class=\"ds-btn-icon\" aria-label=\"Open menu\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"></line><line x1=\"3\" y1=\"18\" x2=\"21\" y2=\"18\"></line></svg></button>",
+      "css": ".ds-btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: 1px solid hsl(218 30% 18%); border-radius: 0; background: transparent; color: hsl(0 0% 100%); cursor: pointer; transition: border-color 500ms cubic-bezier(0.16,1,0.3,1), color 500ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-icon svg { width: 1rem; height: 1rem; } .ds-btn-icon:hover { border-color: hsl(208 100% 62%); color: hsl(208 100% 62%); } .ds-btn-icon:focus-visible { outline: 2px solid hsl(208 100% 62%); outline-offset: 3px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header navigation item; the active state is a nebula hairline that grows to full width.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-link ds-nav-link--active\">Collection<span></span></button><button class=\"ds-nav-link\">Studio<span></span></button><button class=\"ds-nav-link\">Reviews<span></span></button></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 2rem; padding: 1rem 0; } .ds-nav-link { position: relative; padding: 0.25rem 0; border: none; background: transparent; color: hsl(218 22% 74%); font-family: var(--font-archivo), ui-sans-serif, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: color 500ms cubic-bezier(0.16,1,0.3,1); } .ds-nav-link span { position: absolute; left: 0; bottom: -2px; height: 1px; width: 0; background: hsl(208 100% 62%); transition: width 500ms cubic-bezier(0.16,1,0.3,1); } .ds-nav-link:hover { color: hsl(0 0% 100%); } .ds-nav-link:hover span { width: 100%; } .ds-nav-link--active { color: hsl(0 0% 100%); } .ds-nav-link--active span { width: 100%; } .ds-nav-link:focus-visible { outline: 2px solid hsl(208 100% 62%); outline-offset: 3px; }"
+    },
+    {
+      "name": "Specimen Card",
+      "kind": "card",
+      "refersTo": "card-specimen",
+      "description": "A product in the unlit gallery: the piece is lit, the frame is not. Warmth comes only from the photograph.",
+      "html": "<article class=\"ds-specimen\"><div class=\"ds-specimen-well\"><div class=\"ds-specimen-img\"></div><span class=\"ds-specimen-falloff\"></span><span class=\"ds-specimen-rim\"></span></div><div class=\"ds-specimen-meta\"><h3>HexaBloom Wall Shelves</h3><span class=\"ds-figure\">RWF 35,000</span></div><p class=\"ds-specimen-cat\">Wall Decor</p></article>",
+      "css": ".ds-specimen { display: flex; flex-direction: column; width: 20rem; font-family: var(--font-archivo), ui-sans-serif, sans-serif; } .ds-specimen-well { position: relative; aspect-ratio: 4/5; overflow: hidden; background: hsl(225 26% 7%); box-shadow: 0 2px 6px -1px hsl(225 40% 1% / 0.7); transition: box-shadow 700ms cubic-bezier(0.16,1,0.3,1); } .ds-specimen-img { position: absolute; inset: 0; background: linear-gradient(140deg, hsl(32 34% 52%), hsl(28 24% 30%)); filter: brightness(0.82) contrast(1.06) saturate(0.94); transition: transform 1000ms cubic-bezier(0.16,1,0.3,1), filter 1000ms cubic-bezier(0.16,1,0.3,1); } .ds-specimen-falloff { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(125% 105% at 50% 38%, transparent 28%, hsl(225 30% 4% / 0.5) 76%, hsl(225 30% 4% / 0.92) 100%); } .ds-specimen-rim { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(135deg, hsl(208 100% 62% / 0.2), transparent 60%); mix-blend-mode: screen; box-shadow: inset 0 0 0 1px hsl(208 100% 62% / 0.3); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1); } .ds-specimen:hover .ds-specimen-well { box-shadow: 0 18px 40px -12px hsl(225 40% 1% / 0.85); } .ds-specimen:hover .ds-specimen-img { transform: scale(1.04); filter: brightness(1) contrast(1.06) saturate(0.94); } .ds-specimen:hover .ds-specimen-rim { opacity: 1; } .ds-specimen-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid hsl(218 30% 18%); } .ds-specimen-meta h3 { margin: 0; font-size: 14px; font-weight: 500; color: hsl(0 0% 100%); transition: color 500ms cubic-bezier(0.16,1,0.3,1); } .ds-specimen:hover .ds-specimen-meta h3 { color: hsl(208 100% 62%); } .ds-figure { font-family: var(--font-martian), ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 11px; color: hsl(218 22% 74%); } .ds-specimen-cat { margin: 0.25rem 0 0; font-size: 12px; color: hsl(218 18% 56%); }"
+    },
+    {
+      "name": "Vitrine Panel",
+      "kind": "card",
+      "refersTo": "card-vitrine",
+      "description": "Glass over the void only, with an opaque floor so white type holds AA. Used for the contact panel and testimonial figures.",
+      "html": "<figure class=\"ds-vitrine\"><div class=\"ds-vitrine-stars\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><polygon points=\"12 2 15 9 22 9.3 16.5 13.7 18.4 20.5 12 16.6 5.6 20.5 7.5 13.7 2 9.3 9 9\"></polygon></svg><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><polygon points=\"12 2 15 9 22 9.3 16.5 13.7 18.4 20.5 12 16.6 5.6 20.5 7.5 13.7 2 9.3 9 9\"></polygon></svg><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><polygon points=\"12 2 15 9 22 9.3 16.5 13.7 18.4 20.5 12 16.6 5.6 20.5 7.5 13.7 2 9.3 9 9\"></polygon></svg></div><blockquote>The shelves came in exactly to the wall we measured, and they fitted on the first try.</blockquote><figcaption><span class=\"ds-avatar\">A</span><span>Aline</span></figcaption></figure>",
+      "css": ".ds-vitrine { margin: 0; width: 22rem; padding: 1.75rem; background-color: hsl(225 26% 9% / 0.82); backdrop-filter: blur(20px) saturate(1.1); -webkit-backdrop-filter: blur(20px) saturate(1.1); border: 1px solid hsl(208 60% 62% / 0.16); border-radius: 0; box-shadow: 0 18px 40px -12px hsl(225 40% 1% / 0.85); font-family: var(--font-archivo), ui-sans-serif, sans-serif; } .ds-vitrine-stars { display: flex; gap: 0.25rem; color: hsl(208 100% 62%); } .ds-vitrine-stars svg { width: 14px; height: 14px; } .ds-vitrine blockquote { margin: 1.5rem 0 0; font-size: 15px; line-height: 1.625; color: hsl(218 22% 74%); } .ds-vitrine figcaption { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid hsl(218 30% 18%); font-size: 14px; font-weight: 500; color: hsl(0 0% 100%); } .ds-avatar { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: 1px solid hsl(218 30% 18%); border-radius: 9999px; font-size: 11px; color: hsl(218 22% 74%); }"
+    },
+    {
+      "name": "Nebula Rule",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The signature hairline: a measuring edge under every act heading, fading from instrument light to nothing.",
+      "html": "<div class=\"ds-rule\"></div>",
+      "css": ".ds-rule { height: 1px; width: 24rem; background: linear-gradient(to right, hsl(208 90% 64% / 0.55), hsl(208 90% 64% / 0.12) 55%, transparent); }"
+    },
+    {
+      "name": "Instrument Rail",
+      "kind": "nav",
+      "refersTo": "chip-instrument",
+      "description": "Fixed right-edge readout above 1620px: position in the five-act sequence plus the live piece count, in mono figures.",
+      "html": "<div class=\"ds-rail\"><div class=\"ds-rail-row\"><span></span><i></i></div><div class=\"ds-rail-row ds-rail-row--active\"><span>Collection</span><i></i></div><div class=\"ds-rail-row\"><span></span><i></i></div><div class=\"ds-rail-count\">12 pieces</div></div>",
+      "css": ".ds-rail { display: flex; flex-direction: column; align-items: flex-end; gap: 1.25rem; padding: 1rem; } .ds-rail-row { display: flex; align-items: center; gap: 0.75rem; } .ds-rail-row span { font-family: var(--font-martian), ui-monospace, monospace; font-size: 10px; color: transparent; transition: color 500ms cubic-bezier(0.16,1,0.3,1); } .ds-rail-row i { display: block; height: 1px; width: 0.75rem; background: hsl(218 18% 56% / 0.4); transition: all 500ms cubic-bezier(0.16,1,0.3,1); } .ds-rail-row--active span { color: hsl(208 100% 62%); } .ds-rail-row--active i { width: 2rem; background: hsl(208 100% 62%); } .ds-rail-count { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid hsl(218 30% 18%); font-family: var(--font-martian), ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 10px; color: hsl(218 18% 56%); }"
+    },
+    {
+      "name": "Empty Slot",
+      "kind": "custom",
+      "refersTo": "slot-empty",
+      "description": "Absent content drawn as an unfilled frame awaiting its piece, never as a gray placeholder or an apology.",
+      "html": "<div class=\"ds-slot\"><span>Slot 01</span></div>",
+      "css": ".ds-slot { display: flex; align-items: flex-end; aspect-ratio: 3/4; width: 14rem; padding: 1rem; border: 1px dashed hsl(218 30% 18% / 0.7); border-radius: 0; } .ds-slot span { font-family: var(--font-martian), ui-monospace, monospace; font-size: 10px; color: hsl(218 18% 56%); }"
+    },
+    {
+      "name": "Floating WhatsApp Entry",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The persistent conversion door: a 56px bordered square of blurred void, pinned bottom-right, entering after 1.2s.",
+      "html": "<a class=\"ds-whatsapp\" href=\"#\" aria-label=\"Chat with Wooders on WhatsApp\"><svg viewBox=\"0 0 32 32\" fill=\"currentColor\"><path d=\"M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.128 6.744 3.046 9.378L1.054 31.29l6.118-1.958A15.9 15.9 0 0016.004 32C24.826 32 32 24.822 32 16S24.826 0 16.004 0zm9.31 22.606c-.39 1.1-1.932 2.012-3.182 2.278-.856.18-1.974.324-5.736-1.232-4.812-1.99-7.912-6.876-8.152-7.194-.23-.318-1.932-2.57-1.932-4.9s1.222-3.476 1.656-3.952c.434-.476.948-.596 1.264-.596.316 0 .632.002.908.016.292.014.682-.11 1.068.814.39.94 1.328 3.238 1.444 3.472.116.234.194.508.038.814-.156.318-.234.508-.468.786-.234.278-.49.62-.702.832-.234.234-.478.488-.206.956.272.468 1.212 2 2.602 3.238 1.784 1.59 3.288 2.082 3.756 2.316.468.234.742.196 1.014-.118.272-.316 1.168-1.36 1.48-1.828.312-.468.624-.39 1.054-.234.434.156 2.726 1.286 3.194 1.52.468.234.78.352.896.546.116.194.116 1.128-.274 2.228z\"></path></svg></a>",
+      "css": ".ds-whatsapp { display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border: 1px solid hsl(218 30% 18%); border-radius: 0; background: hsl(225 30% 4% / 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: hsl(0 0% 100%); box-shadow: 0 18px 40px -12px hsl(225 40% 1% / 0.85); transition: border-color 500ms cubic-bezier(0.16,1,0.3,1), color 500ms cubic-bezier(0.16,1,0.3,1); } .ds-whatsapp svg { width: 1.5rem; height: 1.5rem; } .ds-whatsapp:hover { border-color: hsl(208 100% 62%); color: hsl(208 100% 62%); } .ds-whatsapp:focus-visible { outline: 2px solid hsl(208 100% 62%); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Unlit Gallery",
+    "overview": "The site is an unlit gallery at night. The ground is blue-shifted near-black and never pure black; there is no horizon, no floor line, no room. Each wooden piece hangs in that dark as an artifact under a single cold raking light from the upper left, doubled into a soft reflection so it stands on something rather than floating. The pieces are the only warm objects in the building.\n\nEverything that is not a photograph is instrument light. Nebula blue is not decoration and never a mood gradient: it is the colour of the rules, the rim on a lit edge, the focus ring, the scroll readout, the act index, the price. Type is stark white Archivo, driven wide on its width axis at display size, with Martian Mono reserved for figures. This world deliberately refuses the warm-cream craft storefront the furniture category defaults to, and equally refuses the neon cyberpunk pastiche a blue-on-black palette invites - the blue is instrumentation, not atmosphere.\n\nDensity is low and confident. Sections breathe at 7-10rem of vertical air, corners are effectively square (4px), and there is no ornament anywhere: no grain overlay, no carved-wood shadow, no glow for its own sake. The build's one structural signature is the five-act scroll stage - Arrival, Collection, Studio, Proof, Contact - which on a capable desktop pins the opening viewport and lets pieces assemble out of depth, and on a phone becomes an ordinary vertical document in the same world.",
+    "keyCharacteristics": [
+      "Blue-shifted near-black ground, layered in three steps, never pure black",
+      "One accent hue used only as instrument light, never as fill or gradient blob",
+      "Two type families only: Archivo everywhere, Martian Mono for measurement",
+      "All warmth is photographic; UI chrome carries no warm pixel",
+      "Square-cornered, hairline-ruled, shadow-only-where-real depth",
+      "Motion tiers down by device capability rather than being removed"
+    ],
+    "rules": [
+      { "name": "The Photographic Warmth Rule", "body": "Every warm pixel on this site comes from photography. No brown, tan, amber or cream appears in UI chrome - not in a border, not in a hover, not in a badge, not in an illustration. The only sanctioned exception is the brand logo at /images/logo.png, which carries its gold mark unaltered because it is a fixed identity asset.", "section": "colors" },
+      { "name": "The Instrument Light Rule", "body": "Nebula blue is applied as line, rim, ring or figure. It is never an area fill behind content and never a gradient blob. The two soft radial blooms in the fixed backdrop are the light source at 10-16% opacity behind everything, not an accent surface.", "section": "colors" },
+      { "name": "The Never-Pure-Black Rule", "body": "No #000 and no neutral gray. Ground steps carry 24-30% saturation at 225 degrees; secondary text carries 18-22% at 218 degrees. A value with zero saturation does not belong in this palette.", "section": "colors" },
+      { "name": "The Two Families Rule", "body": "Archivo and Martian Mono, and nothing else. This cap is binding and inherited from Upgrades.md. Cormorant and every serif are retired from this world; a third family is a system change, not a styling choice.", "section": "typography" },
+      { "name": "The Mono Is Measurement Rule", "body": "Martian Mono is reserved for figures that are literally being measured or counted: RWF prices, piece and slot counts, the act index, the phone number, the year. It is never a 'technical' costume for a heading, a button, a tagline or a body paragraph. If the text is not a measurement, it is Archivo.", "section": "typography" },
+      { "name": "The Sentence-in-Itself Rule", "body": "A display line carries its own qualification inside the sentence. There is no eyebrow, kicker or all-caps label above any heading anywhere in this world.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Any element carrying a figure gets tabular numerals - via .tabular, .font-instrument, <time>, or [data-figure]. Columns of prices align, always.", "section": "typography" },
+      { "name": "The Whole-Unit Grid Rule", "body": "Pieces may disagree on aspect ratio; they may never disagree with the column grid. Every span is a whole number of the 6/12 columns.", "section": "layout" },
+      { "name": "The Tiering Gate Rule", "body": "Motion is gated on !isMobile && !reduceMotion && hardwareConcurrency >= 4. The fallback is never a degraded page - it is the same world with the stage flattened.", "section": "layout" },
+      { "name": "The Real Offset Rule", "body": "Every shadow in this system carries both a Y offset and a blur radius. A zero-offset shadow is a halo, not light, and has no place in a world with a named light source.", "section": "elevation" },
+      { "name": "The Cold Shadow Rule", "body": "Shadows are tinted hsl(225 40% 1%) - darker and bluer than the ground itself - never neutral black at an opacity.", "section": "elevation" },
+      { "name": "The Falloff Rule", "body": "Bright lifestyle photography does not sit on the void; it emerges from it. Every product image carries brightness(0.82-0.86) contrast(1.05-1.06) saturate(0.94-0.95) plus a radial overlay fading to hsl(225 30% 4% / 0.9-0.92) at the corners. On hover the card returns to full brightness - the piece lights up, the frame does not.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do let all warmth come from photography; keep every UI surface on the void/nebula/ink axis.",
+      "Do apply nebula blue as line, rim, ring or figure - hairline rules, focus rings, active ticks, prices.",
+      "Do use .font-display for display and act headings so the wdth 112 width axis is actually driven; a font-size change alone is not the display voice.",
+      "Do reserve Martian Mono for measurements: prices, counts, act index, phone number, year.",
+      "Do keep .vitrine glass over the void only, with its opaque 0.82 floor intact so white type holds AA.",
+      "Do grade photography down (brightness ~0.82-0.86, contrast ~1.05) and fade its edges radially into the ground.",
+      "Do give every shadow a real Y offset and blur, tinted hsl(225 40% 1%).",
+      "Do transition state on ease-settle (cubic-bezier(0.16, 1, 0.3, 1)) at 500-1000ms; fast departure, long settle.",
+      "Do ship a hover-free equivalent for every hover behaviour - wishlist controls stay visible on touch and respond to keyboard focus.",
+      "Do tier motion on capability and let the fallback be the same world flattened, never a lesser one.",
+      "Do draw absent content as an unfilled dashed slot with a mono label."
+    ],
+    "donts": [
+      "Don't place an eyebrow, kicker or all-caps label above any heading. This is absolute in this world; the display line carries its own qualification.",
+      "Don't introduce gradient text anywhere.",
+      "Don't put brown, tan, amber or cream into UI chrome. The brand logo is the single sanctioned warm asset.",
+      "Don't use the stock light-gray image placeholder; it glares against the void.",
+      "Don't let .vitrine glass sit over a photograph, and don't lower its background opacity.",
+      "Don't fill an area with nebula blue or paint a nebula gradient blob as decoration.",
+      "Don't add a third type family, and don't set body copy, headings or buttons in mono for a 'technical' look.",
+      "Don't ship a zero-offset shadow, a neutral-black shadow, or a pure #000 / zero-saturation gray.",
+      "Don't scroll-hijack or pin the stage on phones, low-core devices, or under reduced-motion.",
+      "Don't remove or restyle the global focus ring per component."
+    ]
+  }
+}

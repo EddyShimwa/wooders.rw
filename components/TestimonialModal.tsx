@@ -11,7 +11,7 @@ interface TestimonialModalProps {
 export function TestimonialModal({ isOpen, onClose }: TestimonialModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto border-none bg-background rounded-[3rem] p-10 shadow-2xl">
+      <DialogContent className="legacy-light sm:max-w-2xl max-h-[90vh] overflow-y-auto border-none bg-background rounded-[3rem] p-10 shadow-2xl">
         <DialogHeader className="space-y-4 mb-8">
           <DialogTitle className="text-wood-dark text-4xl font-black tracking-tighter leading-none">
             Share Your <br /><span className="text-wood-medium/40 font-serif italic text-3xl">Experience</span>

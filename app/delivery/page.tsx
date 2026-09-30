@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function DeliveryPage() {
   return (
-    <div className="min-h-[50vh] py-32">
+    <div className="legacy-light min-h-screen py-32">
       <HeaderClient />
 
       <main className="container mx-auto px-4 py-12 pt-20">

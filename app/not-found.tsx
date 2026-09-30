@@ -16,7 +16,7 @@ export default function NotFound() {
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">404</h1>
         <p className="mb-4 text-xl text-gray-600">We couldn&apos;t find that page.</p>
-        <Link href="/" className="text-blue-500 underline hover:text-blue-700">
+        <Link href="/" className="text-nebula underline hover:text-nebula-deep">
           Go back home
         </Link>
       </div>

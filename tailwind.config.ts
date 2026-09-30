@@ -12,17 +12,16 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1.5rem",
       screens: {
-        "2xl": "1400px",
+        "2xl": "1440px",
       },
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'Inter', 'sans-serif'],
-        serif: ['var(--font-cormorant)', 'Cormorant Garamond', 'serif'],
-        display: ['var(--font-cormorant)', 'Cormorant Garamond', 'serif'],
-        brand: ['var(--font-cormorant)', 'Cormorant Garamond', 'serif'],
+        sans: ["var(--font-archivo)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-archivo)", "ui-sans-serif", "sans-serif"],
+        mono: ["var(--font-martian)", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -58,9 +57,27 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        void: {
+          DEFAULT: "hsl(var(--void))",
+          raised: "hsl(var(--void-raised))",
+          plinth: "hsl(var(--void-plinth))",
+        },
+        nebula: {
+          DEFAULT: "hsl(var(--nebula))",
+          deep: "hsl(var(--nebula-deep))",
+          dim: "hsl(var(--nebula-dim))",
+        },
+        ink: {
+          DEFAULT: "hsl(var(--text-primary))",
+          soft: "hsl(var(--text-secondary))",
+          faint: "hsl(var(--text-tertiary))",
+        },
+        // Legacy scale for surfaces not yet migrated to the void world.
+        // Not part of the Unlit Gallery system; do not use on new work.
         wood: {
           light: "hsl(var(--wood-light))",
           DEFAULT: "hsl(var(--wood-medium))",
+          medium: "hsl(var(--wood-medium))",
           dark: "hsl(var(--wood-dark))",
         },
         forest: {
@@ -70,19 +87,14 @@ export default {
         cream: "hsl(var(--cream))",
         charcoal: "hsl(var(--charcoal))",
       },
-      backgroundImage: {
-        "gradient-wood": "var(--gradient-wood)",
-        "gradient-forest": "var(--gradient-forest)",
-        "gradient-hero": "var(--gradient-hero)",
-      },
       boxShadow: {
-        soft: "var(--shadow-soft)",
-        medium: "var(--shadow-medium)",
-        strong: "var(--shadow-strong)",
+        "lift-1": "var(--lift-1)",
+        "lift-2": "var(--lift-2)",
+        "lift-3": "var(--lift-3)",
       },
       transitionTimingFunction: {
-        smooth: "var(--transition-smooth)",
-        bounce: "var(--transition-bounce)",
+        // Exponential ease-out: fast departure, long settle.
+        settle: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -91,67 +103,22 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
-        },
-        "slide-up": {
-          "0%": { transform: "translateY(0)" },
-          "100%": { transform: "translateY(-33.33%)" },
-        },
-        "slide-down": {
-          "0%": { transform: "translateY(-33.33%)" },
-          "100%": { transform: "translateY(0)" },
-        },
-        "slide-left": {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-33.33%)" },
-        },
-        "slide-diagonal": {
-          "0%": { transform: "translate(0, 0)" },
-          "50%": { transform: "translate(-5%, -5%)" },
-          "100%": { transform: "translate(0, 0)" },
-        },
-        shimmer: {
-          "0%": { backgroundPosition: "200% 0" },
-          "100%": { backgroundPosition: "-200% 0" },
-        },
-        "fade-in-up": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
         "fade-in": {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
         },
-        "slow-float": {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "slide-up": "slide-up 30s linear infinite",
-        "slide-down": "slide-down 30s linear infinite",
-        "slide-left": "slide-left 20s linear infinite",
-        "slide-diagonal": "slide-diagonal 60s ease-in-out infinite",
-        shimmer: "shimmer 2s ease-in-out infinite",
-        "fade-in-up": "fade-in-up 0.8s ease-out forwards",
-        "fade-in": "fade-in 1s ease-out forwards",
-        "slow-float": "slow-float 5s ease-in-out infinite",
-        "spin-slow": "spin 8s linear infinite",
+        "fade-in": "fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

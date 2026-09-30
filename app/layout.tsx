@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter, Cormorant_Garamond } from 'next/font/google'
+import { Archivo, Martian_Mono } from 'next/font/google'
 import './globals.css'
-import { ThemeProvider } from 'next-themes'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -9,25 +8,32 @@ import { QueryProvider } from './providers'
 import { Footer } from '@/components/Footer'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
 
-const inter = Inter({ 
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-archivo',
   display: 'swap',
+  axes: ['wdth'],
 })
 
-const cormorant = Cormorant_Garamond({
+const martianMono = Martian_Mono({
   subsets: ['latin'],
-  variable: '--font-cormorant',
+  variable: '--font-martian',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['300', '400', '500'],
 })
 
 export const metadata: Metadata = {
   title: 'Wooders Rwanda | Handcrafted Wood Products',
-  description: 'Handcrafted wooden furniture and decor made in Rwanda for homes and businesses. Chat with us on WhatsApp to order.',
+  description:
+    'Handcrafted wooden furniture and decor made in Rwanda for homes and businesses. Chat with us on WhatsApp to order.',
   icons: {
     icon: '/images/favicon.png',
   },
+}
+
+export const viewport = {
+  themeColor: '#100c0a',
+  colorScheme: 'dark',
 }
 
 export default function RootLayout({
@@ -36,24 +42,17 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${cormorant.variable}`}>
-      <body className="font-sans antialiased text-charcoal">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          forcedTheme="light"
-          disableTransitionOnChange
-        >
-          <QueryProvider>
-            <TooltipProvider>
-              {children}
-              <Footer />
-              <WhatsAppFloat />
-              <Toaster />
-              <Sonner />
-            </TooltipProvider>
-          </QueryProvider>
-        </ThemeProvider>
+    <html lang="en" className={`${archivo.variable} ${martianMono.variable}`}>
+      <body className="bg-void font-sans text-ink antialiased">
+        <QueryProvider>
+          <TooltipProvider>
+            {children}
+            <Footer />
+            <WhatsAppFloat />
+            <Toaster />
+            <Sonner />
+          </TooltipProvider>
+        </QueryProvider>
       </body>
     </html>
   )

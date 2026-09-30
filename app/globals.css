@@ -2,64 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ── The Unlit Gallery ──────────────────────────────────────────────────────
+   An unlit gallery at night. The ground is walnut-shifted near-black, never
+   pure. Teak is instrument light: rules, rims, focus, readouts. The whole
+   palette is drawn from the wood itself — no cold hues in the UI chrome.
+   All colors MUST be HSL.
+   ────────────────────────────────────────────────────────────────────────── */
 
 @layer base {
   :root {
+    /* Ground */
+    --void: 24 22% 5%;
+    --void-raised: 24 18% 8%;
+    --void-plinth: 24 16% 11%;
 
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    /* Instrument light */
+    --nebula: 34 70% 58%;
+    --nebula-deep: 26 55% 42%;
+    --nebula-dim: 28 30% 28%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    /* Type — secondary tinted from the ground's hue, never gray */
+    --text-primary: 0 0% 100%;
+    --text-secondary: 32 18% 76%;
+    --text-tertiary: 28 12% 58%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    /* shadcn surface contract, remapped onto the void */
+    --background: var(--void);
+    --foreground: var(--text-primary);
 
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    --card: var(--void-raised);
+    --card-foreground: var(--text-primary);
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
+    --popover: var(--void-plinth);
+    --popover-foreground: var(--text-primary);
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 24 22% 5%;
 
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --secondary: 24 16% 15%;
+    --secondary-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --muted: 24 16% 13%;
+    --muted-foreground: var(--text-tertiary);
 
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    --accent: var(--nebula);
+    --accent-foreground: 24 22% 5%;
 
-    --radius: 0.75rem;
+    --destructive: 2 76% 58%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Custom Wooders tokens - Fine Woodworking Palette */
-    --wood-light: 37 69% 55%;   /* Teak */
-    --wood-medium: 25 40% 45%;  /* Mahogany */
-    --wood-dark: 20 30% 25%;    /* Walnut */
-    --ebony: 0 0% 8%;           /* Polished Ebony */
-    --forest: 145 20% 30%;
-    --forest-light: 145 15% 45%;
-    --cream: 35 30% 98%;
-    --charcoal: 0 0% 12%;
+    --border: 28 20% 18%;
+    --input: 28 20% 18%;
+    --ring: var(--nebula);
 
-    /* Materiality Effects */
-    --grain-opacity: 0.03;
-    --shadow-sculpted: 
-      0 20px 40px -10px hsl(var(--wood-dark) / 0.3),
-      inset 0 1px 1px 0 hsl(0 0% 100% / 0.1);
-    
-    --shadow-carved: 
-      inset 0 4px 8px 0 hsl(0 0% 0% / 0.4),
-      inset 0 1px 2px 0 hsl(0 0% 0% / 0.2);
+    --radius: 0.25rem;
 
-    --radius-fine: 2rem;
+    /* Raking light: one warm source, upper-left, with real offset and blur */
+    --lift-1: 0 2px 6px -1px hsl(20 30% 2% / 0.7);
+    --lift-2: 0 18px 40px -12px hsl(20 30% 2% / 0.85);
+    --lift-3: 0 40px 90px -24px hsl(20 30% 2% / 0.9);
+
+    --rule: hsl(34 50% 58% / 0.22);
+    --rule-strong: hsl(34 70% 60% / 0.45);
   }
 }
 
@@ -68,108 +72,188 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground relative;
-    font-family: var(--font-inter), sans-serif;
-  }
-
-  /* Global Grain Texture Overlay */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.015;
-    background-image: radial-gradient(hsl(0 0% 0% / 0.35) 0.5px, transparent 0.5px);
-    background-size: 3px 3px;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tight font-serif;
-    font-weight: 500;
-  }
-
-  h1 { @apply text-4xl md:text-6xl lg:text-7xl leading-[1.1]; }
-  h2 { @apply text-3xl md:text-5xl lg:text-6xl leading-[1.2]; }
-  h3 { @apply text-2xl md:text-3xl lg:text-4xl; }
-  h4 { @apply text-xl md:text-2xl; }
-
   html {
-    scroll-behavior: smooth;
     font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: hsl(var(--void));
+    /* Themed browser surfaces — the parts we did not draw still carry the design */
+    scrollbar-color: hsl(var(--nebula-dim)) hsl(var(--void));
+    scrollbar-width: thin;
+    accent-color: hsl(var(--nebula));
+    color-scheme: dark;
   }
-  @screen md {
-    html { font-size: 16px; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: hsl(var(--nebula) / 0.85);
+    color: hsl(var(--void));
+  }
+
+  input,
+  textarea {
+    caret-color: hsl(var(--nebula));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--void));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(28 20% 20%);
+    border: 3px solid hsl(var(--void));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--nebula-dim));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--nebula));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-archivo), ui-sans-serif, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  /* Figures are measurements: align them like measurements. */
+  .tabular,
+  time,
+  [data-figure] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
   }
 }
 
 @layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none; 
-    scrollbar-width: none; 
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none; 
-  }
-
-  /* Materiality Classes */
-  .sculpted {
-    box-shadow: 
-      0 20px 40px -10px hsl(var(--wood-dark) / 0.3),
-      inset 0 1px 1px 0 hsl(0 0% 100% / 0.1);
-    @apply border border-white/5;
+  /* Display voice: Archivo driven wide on its width axis. */
+  .font-display {
+    font-family: var(--font-archivo), ui-sans-serif, sans-serif;
+    font-variation-settings: "wdth" 112;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
   }
 
-  .carved {
-    box-shadow: 
-      inset 0 4px 8px 0 hsl(0 0% 0% / 0.4),
-      inset 0 1px 2px 0 hsl(0 0% 0% / 0.2);
-    @apply bg-black/20;
+  .font-instrument {
+    font-family: var(--font-martian), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Joinery Notch Effect */
-  .joint-notch-top {
-    position: relative;
-  }
-  .joint-notch-top::before {
-    content: "";
-    @apply absolute top-0 left-1/2 -translate-x-1/2 w-32 h-8 bg-background border-x border-b border-border/40 rounded-b-3xl z-20 md:w-48;
-  }
-
-  .wood-bevel {
-    @apply border-t border-white/10 border-l border-white/5 shadow-[inset_-1px_-1px_1px_rgba(0,0,0,0.4)];
+  /* Vitrine glass: sits over the void only, never over photography, and
+     always keeps an opaque floor so white type holds AA. */
+  .vitrine {
+    background-color: hsl(24 18% 9% / 0.82);
+    backdrop-filter: blur(20px) saturate(1.1);
+    -webkit-backdrop-filter: blur(20px) saturate(1.1);
+    border: 1px solid hsl(34 50% 58% / 0.16);
+    box-shadow: var(--lift-2);
   }
 
-  .wood-text-carved {
-    @apply text-transparent bg-clip-text bg-gradient-to-b from-black/40 to-wood-dark/10 filter drop-shadow-[0_1px_1px_rgba(255,255,255,0.1)];
+  .rule-nebula {
+    background: linear-gradient(
+      to right,
+      hsl(34 70% 60% / 0.55),
+      hsl(34 70% 60% / 0.12) 55%,
+      transparent
+    );
   }
 
-  .wood-border-l {
-    @apply relative pl-4;
-  }
-  .wood-border-l::before {
-    content: "";
-    @apply absolute left-0 top-0 bottom-0 w-1 bg-wood-light/30 rounded-full;
-  }
-
-  /* Joinery Meta-Effect */
-  .joinery-joint {
-    @apply relative overflow-hidden;
-  }
-  .joinery-joint::after {
-    content: "";
-    @apply absolute top-0 right-0 w-12 h-12 bg-wood-light/5 rounded-full blur-2xl;
-  }
-
-  .will-change-transform {
-    will-change: transform;
+  /* The floor a specimen stands on: its own doubled reflection. */
+  .specimen-reflection {
+    -webkit-mask-image: linear-gradient(to bottom, hsl(0 0% 0% / 0.42), transparent 62%);
+    mask-image: linear-gradient(to bottom, hsl(0 0% 0% / 0.42), transparent 62%);
+    transform: scaleY(-1);
+    filter: blur(2px) saturate(0.7) brightness(0.55);
   }
 
   .content-auto-section {
     content-visibility: auto;
-    contain-intrinsic-size: 1px 1200px;
+    contain-intrinsic-size: 1px 900px;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Legacy surface (pre-Unlit-Gallery) ─────────────────────────────────────
+   Routes and modals not yet migrated to the void world still reference the
+   previous wood palette and a light ground. These tokens keep those surfaces
+   rendering exactly as they did; they are NOT part of the Unlit Gallery system
+   and nothing new should reach for them. Delete this block once /collection,
+   /products/[id], /delivery and the modals are migrated.
+   ────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --wood-light: 37 69% 55%;
+    --wood-medium: 25 40% 45%;
+    --wood-dark: 20 30% 25%;
+    --ebony: 0 0% 8%;
+    --forest: 145 20% 30%;
+    --forest-light: 145 15% 45%;
+    --cream: 35 30% 98%;
+    --charcoal: 0 0% 12%;
+  }
+
+  .legacy-light {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 }

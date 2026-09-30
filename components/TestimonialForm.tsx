@@ -136,7 +136,7 @@ export function TestimonialForm({ onSuccess }: TestimonialFormProps) {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 relative z-10">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-serif text-wood-dark mb-3">Share Your Experience</h2>
-              <p className="text-wood-medium/80 text-sm max-w-md mx-auto">We'd love to hear about your journey with our products. Your story inspires us to create better.</p>
+              <p className="text-wood-medium/80 text-sm max-w-md mx-auto">We&apos;d love to hear about your journey with our products. Your story inspires us to create better.</p>
             </div>
 
             {/* Rating Section - Prominent */}

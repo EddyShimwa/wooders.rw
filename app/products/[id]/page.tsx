@@ -36,7 +36,7 @@ export default function ProductDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen">
+      <div className="legacy-light min-h-screen">
         <Header />
         <div className="flex items-center justify-center h-[calc(100vh-80px)]">
           <LoadingLogo text="Preparing product details..." />
