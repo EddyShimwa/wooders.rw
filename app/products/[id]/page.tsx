@@ -1,148 +1,106 @@
-'use client'
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { getAllProducts, getProductById } from '@/lib/contentful'
+import { ProductDetailsClient } from '@/components/ProductDetailsClient'
+import { JsonLd } from '@/components/JsonLd'
+import {
+  SITE_NAME,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  truncate,
+  DEFAULT_OG_IMAGE,
+} from '@/lib/seo'
 
-import { useParams, useRouter } from 'next/navigation'
-import { useQuery } from '@tanstack/react-query'
-import { Header } from '@/components/Header'
-import { Button } from '@/components/ui/button'
-import { ArrowLeft, Package, Shield, Truck } from 'lucide-react'
-import { LoadingLogo } from '@/components/ui/LoadingLogo'
-import { Category } from '@/types/category'
-import { getProductOrderLink } from '@/lib/whatsapp'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
+export const revalidate = 21600
+export const dynamicParams = true
 
-const fetchCategories = async (): Promise<Category[]> => {
-  const response = await fetch('/api/categories')
-  const data = await response.json()
-  if (!response.ok || !data?.categories) {
-    throw new Error(data?.message || 'Failed to load categories')
-  }
-  return data.categories as Category[]
+type Props = { params: Promise<{ id: string }> }
+
+export async function generateStaticParams() {
+  const products = await getAllProducts().catch(() => [])
+  return products.map((p) => ({ id: p.id }))
 }
 
-export default function ProductDetailsPage() {
-  const params = useParams()
-  const router = useRouter()
-  const productId = params.id as string
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params
+  const product = await getProductById(id)
+  if (!product) return { title: 'Product not found', robots: { index: false, follow: false } }
 
-  const { data: categoriesData = [], isLoading } = useQuery({
-    queryKey: ['categories'],
-    queryFn: fetchCategories,
-    staleTime: 1000 * 60 * 5,
-  })
+  const title = product.category ? `${product.name} - ${product.category}` : product.name
+  const description = truncate(
+    product.description ||
+      `${product.name}, a handcrafted wooden piece made by hand in Kigali, Rwanda. Order on WhatsApp with delivery across Rwanda.`
+  )
+  const url = absoluteUrl(`/products/${product.id}`)
+  const image = product.image || absoluteUrl(DEFAULT_OG_IMAGE)
 
-  const allProducts = categoriesData.flatMap((c) => c.products || [])
-  const product = allProducts.find((p) => p.id === productId)
-
-  if (isLoading) {
-    return (
-      <div className="legacy-light min-h-screen">
-        <Header />
-        <div className="flex items-center justify-center h-[calc(100vh-80px)]">
-          <LoadingLogo text="Preparing product details..." />
-        </div>
-      </div>
-    )
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: SITE_NAME,
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: [{ url: image, alt: product.name }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: [image],
+    },
   }
+}
 
-  if (!product) {
-    return (
-      <div className="min-h-screen">
-        <Header />
-        <div className="container mx-auto px-4 py-24 text-center">
-          <h1 className="text-2xl font-bold mb-4">Product not found</h1>
-          <Button onClick={() => router.push('/')}>
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to home
-          </Button>
-        </div>
-      </div>
-    )
+export default async function ProductDetailsPage({ params }: Props) {
+  const { id } = await params
+  const product = await getProductById(id)
+  if (!product) notFound()
+
+  const url = absoluteUrl(`/products/${product.id}`)
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name: product.name,
+    description: product.description || undefined,
+    image: product.image ? [product.image] : undefined,
+    category: product.category || undefined,
+    sku: product.slug || product.id,
+    brand: { '@type': 'Brand', name: 'Wooders' },
+    material: 'Wood',
+    countryOfOrigin: 'RW',
+    ...(product.price > 0 && {
+      offers: {
+        '@type': 'Offer',
+        url,
+        priceCurrency: 'RWF',
+        price: product.price,
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: { '@id': `${absoluteUrl('/')}#organization` },
+        areaServed: 'RW',
+      },
+    }),
   }
 
   return (
-    <div className="min-h-screen">
-      <Header />
-
-      <div className="pt-24 pb-16">
-        <div className="container mx-auto px-4 lg:px-6">
-          <Button
-            variant="ghost"
-            onClick={() => router.back()}
-            className="mb-8 -ml-2"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to collection
-          </Button>
-
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className="relative aspect-square overflow-hidden rounded-2xl bg-muted shadow-lg"
-            >
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                className="object-cover"
-                priority
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="space-y-8"
-            >
-              <div className="space-y-4">
-                <div className="inline-block px-3 py-1 bg-muted rounded-full text-sm font-medium">
-                  {product.category}
-                </div>
-                <h1 className="text-4xl lg:text-5xl font-bold leading-tight">{product.name}</h1>
-                {product.price && (
-                  <p className="text-2xl font-bold text-primary">RWF {product.price.toLocaleString()}</p>
-                )}
-              </div>
-
-              {product.description && (
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  {product.description}
-                </p>
-              )}
-
-              <div className="grid grid-cols-3 gap-4 py-6 border-y">
-                <div className="text-center space-y-2">
-                  <Package className="h-6 w-6 mx-auto text-muted-foreground" />
-                  <p className="text-sm font-medium">Made by hand</p>
-                </div>
-                <div className="text-center space-y-2">
-                  <Shield className="h-6 w-6 mx-auto text-muted-foreground" />
-                  <p className="text-sm font-medium">Quality checked</p>
-                </div>
-                <div className="text-center space-y-2">
-                  <Truck className="h-6 w-6 mx-auto text-muted-foreground" />
-                  <p className="text-sm font-medium">Delivery available</p>
-                </div>
-              </div>
-
-              <a
-                href={getProductOrderLink(product.name, product.category)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 w-full py-4 bg-[#25D366] hover:bg-[#20BD5A] text-white rounded-xl font-semibold text-lg transition-colors shadow-md"
-              >
-                <svg viewBox="0 0 32 32" className="w-6 h-6 fill-current">
-                  <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.128 6.744 3.046 9.378L1.054 31.29l6.118-1.958A15.9 15.9 0 0016.004 32C24.826 32 32 24.822 32 16S24.826 0 16.004 0zm9.31 22.606c-.39 1.1-1.932 2.012-3.182 2.278-.856.18-1.974.324-5.736-1.232-4.812-1.99-7.912-6.876-8.152-7.194-.23-.318-1.932-2.57-1.932-4.9s1.222-3.476 1.656-3.952c.434-.476.948-.596 1.264-.596.316 0 .632.002.908.016.292.014.682-.11 1.068.814.39.94 1.328 3.238 1.444 3.472.116.234.194.508.038.814-.156.318-.234.508-.468.786-.234.278-.49.62-.702.832-.234.234-.478.488-.206.956.272.468 1.212 2 2.602 3.238 1.784 1.59 3.288 2.082 3.756 2.316.468.234.742.196 1.014-.118.272-.316 1.168-1.36 1.48-1.828.312-.468.624-.39 1.054-.234.434.156 2.726 1.286 3.194 1.52.468.234.78.352.896.546.116.194.116 1.128-.274 2.228z"/>
-                </svg>
-                Order via WhatsApp
-              </a>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <>
+      <JsonLd
+        data={[
+          productJsonLd,
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Collection', path: '/collection' },
+            { name: product.name, path: `/products/${product.id}` },
+          ]),
+        ]}
+      />
+      <ProductDetailsClient product={product} />
+    </>
   )
 }

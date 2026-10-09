@@ -48,11 +48,13 @@ export async function getPaginatedProducts({
   limit = 12, 
   skip = 0, 
   categoryId,
+  entryId,
   query: searchText
 }: { 
   limit?: number; 
   skip?: number; 
   categoryId?: string;
+  entryId?: string;
   query?: string;
 } = {}): Promise<PaginatedResponse<Product>> {
   const client = getClient();
@@ -67,6 +69,10 @@ export async function getPaginatedProducts({
 
   if (categoryId) {
     query['fields.category.sys.id'] = categoryId;
+  }
+
+  if (entryId) {
+    query['sys.id'] = entryId;
   }
 
   if (searchText) {
@@ -95,6 +101,7 @@ export async function getPaginatedProducts({
       image: imageUrl,
       category: categoryName,
       categoryId: itemCategoryId,
+      updatedAt: item.sys.updatedAt,
     }
   });
 
@@ -104,6 +111,26 @@ export async function getPaginatedProducts({
     limit,
     skip,
   };
+}
+
+export async function getAllProducts(): Promise<Product[]> {
+  const pageSize = 100;
+  const first = await getPaginatedProducts({ limit: pageSize, skip: 0 });
+  const items = [...first.items];
+  for (let skip = pageSize; skip < first.total; skip += pageSize) {
+    const next = await getPaginatedProducts({ limit: pageSize, skip });
+    items.push(...next.items);
+  }
+  return items;
+}
+
+export async function getProductById(id: string): Promise<Product | null> {
+  try {
+    const res = await getPaginatedProducts({ limit: 1, entryId: id });
+    return res.items[0] ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getCategories(): Promise<Category[]> {

@@ -1,8 +1,12 @@
 import React from "react";
+import type { Metadata } from "next";
 import HeaderClient from "@/components/HeaderClient";
 
-export const metadata = {
-  title: "Delivery Information - Wooders",
+export const metadata: Metadata = {
+  title: "Delivery Across Rwanda",
+  description:
+    "Wooders delivers handcrafted wooden furniture across Rwanda. Standard delivery takes 2-5 business days; urgent orders via WhatsApp.",
+  alternates: { canonical: "/delivery" },
 };
 
 export default function DeliveryPage() {

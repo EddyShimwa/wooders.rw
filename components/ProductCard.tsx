@@ -2,6 +2,7 @@
 
 import { memo } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Heart } from 'lucide-react'
 import { Product } from '@/types/product'
 
@@ -96,7 +97,7 @@ export const ProductCard = memo(
 
         <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-border pt-3">
           <h3 className="truncate text-sm font-medium text-ink transition-colors duration-500 group-hover:text-nebula">
-            {product.name}
+            <Link href={`/products/${product.id}`}>{product.name}</Link>
           </h3>
           <span className="font-instrument tabular shrink-0 text-[11px] text-ink-soft">
             {typeof product.price === 'number'

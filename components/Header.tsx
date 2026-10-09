@@ -3,8 +3,9 @@
 import { Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useState, useEffect, useCallback } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { getGeneralInquiryLink } from '@/lib/whatsapp'
 
 const NAV_ITEMS = [
@@ -15,7 +16,6 @@ const NAV_ITEMS = [
 ]
 
 export const Header = () => {
-  const router = useRouter()
   const pathname = usePathname()
   const isHomePage = pathname === '/'
   const [isScrolled, setIsScrolled] = useState(false)
@@ -55,19 +55,19 @@ export const Header = () => {
   }, [isMobileMenuOpen])
 
   const handleNavClick = useCallback(
-    (href: string) => {
+    (e: React.MouseEvent, href: string) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
       if (href.startsWith('/#') && pathname === '/') {
+        e.preventDefault()
         const el = document.getElementById(href.replace('/#', ''))
         if (el) {
           const y = el.getBoundingClientRect().top + window.scrollY - 80
           window.scrollTo({ top: y, behavior: 'smooth' })
         }
-      } else {
-        router.push(href)
       }
       setIsMobileMenuOpen(false)
     },
-    [pathname, router]
+    [pathname]
   )
 
   const isItemActive = useCallback(
@@ -79,10 +79,14 @@ export const Header = () => {
     [activeSection, pathname]
   )
 
-  const handleLogoClick = useCallback(() => {
-    if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
-    else router.push('/')
-  }, [pathname, router])
+  const handleLogoClick = useCallback(
+    (e: React.MouseEvent) => {
+      if (pathname !== '/') return
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    },
+    [pathname]
+  )
 
   return (
     <>
@@ -95,7 +99,8 @@ export const Header = () => {
       >
         <div className="container mx-auto px-6 lg:px-10">
           <div className="flex h-16 items-center justify-between lg:h-20">
-            <button
+            <Link
+              href="/"
               onClick={handleLogoClick}
               className="flex items-center"
               aria-label="Wooders, back to top"
@@ -109,13 +114,14 @@ export const Header = () => {
                 priority
                 className="h-9 w-auto lg:h-11"
               />
-            </button>
+            </Link>
 
             <nav className="hidden items-center gap-8 md:flex">
               {NAV_ITEMS.map((item) => (
-                <button
+                <Link
                   key={item.href}
-                  onClick={() => handleNavClick(item.href)}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={isItemActive(item.href) ? 'page' : undefined}
                   className={`relative py-1 text-[13px] font-medium transition-colors duration-500 ${
                     isItemActive(item.href)
@@ -129,7 +135,7 @@ export const Header = () => {
                       isItemActive(item.href) ? 'w-full' : 'w-0'
                     }`}
                   />
-                </button>
+                </Link>
               ))}
             </nav>
 
@@ -180,13 +186,14 @@ export const Header = () => {
             >
               <nav className="flex flex-col">
                 {NAV_ITEMS.map((item) => (
-                  <button
+                  <Link
                     key={item.href}
-                    onClick={() => handleNavClick(item.href)}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
                     className="border-b border-border py-5 text-left text-lg font-medium text-ink-soft transition-colors duration-300 hover:text-ink"
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 ))}
               </nav>
               <a
