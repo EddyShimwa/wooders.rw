@@ -66,7 +66,7 @@ export function TestimonialsCarousel({
             <figcaption className="mt-7 flex items-center gap-3 border-t border-border pt-5">
               {t.photo ? (
                 <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-border">
-                  <Image src={t.photo} alt="" fill className="object-cover" />
+                  <Image src={t.photo} alt="" fill sizes="36px" className="object-cover" />
                 </span>
               ) : (
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-[11px] font-medium text-ink-soft">

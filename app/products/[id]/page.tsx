@@ -2,14 +2,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getAllProducts, getProductById } from '@/lib/contentful'
 import { ProductDetailsClient } from '@/components/ProductDetailsClient'
+import type { Product } from '@/types/product'
 import { JsonLd } from '@/components/JsonLd'
-import {
-  SITE_NAME,
-  absoluteUrl,
-  breadcrumbJsonLd,
-  truncate,
-  DEFAULT_OG_IMAGE,
-} from '@/lib/seo'
+import { absoluteUrl, breadcrumbJsonLd, pageMetadata, truncate } from '@/lib/seo'
+import { slugify } from '@/lib/utils'
 
 export const revalidate = 21600
 export const dynamicParams = true
@@ -24,35 +20,19 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
   const product = await getProductById(id)
-  if (!product) return { title: 'Product not found', robots: { index: false, follow: false } }
+  if (!product) return { title: 'Product not found' }
 
-  const title = product.category ? `${product.name} - ${product.category}` : product.name
-  const description = truncate(
-    product.description ||
-      `${product.name}, a handcrafted wooden piece made by hand in Kigali, Rwanda. Order on WhatsApp with delivery across Rwanda.`
-  )
-  const url = absoluteUrl(`/products/${product.id}`)
-  const image = product.image || absoluteUrl(DEFAULT_OG_IMAGE)
-
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: 'website',
-      url,
-      siteName: SITE_NAME,
-      title: `${title} | ${SITE_NAME}`,
-      description,
-      images: [{ url: image, alt: product.name }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | ${SITE_NAME}`,
-      description,
-      images: [image],
-    },
-  }
+  const name = product.name.trim()
+  return pageMetadata({
+    title: product.category ? `${name} - ${product.category.trim()}` : name,
+    description: truncate(
+      product.description ||
+        `${name}, a handcrafted wooden piece made by hand in Kigali, Rwanda. Order on WhatsApp with delivery across Rwanda.`
+    ),
+    path: `/products/${product.id}`,
+    image: product.image || undefined,
+    imageAlt: name,
+  })
 }
 
 export default async function ProductDetailsPage({ params }: Props) {
@@ -60,13 +40,27 @@ export default async function ProductDetailsPage({ params }: Props) {
   const product = await getProductById(id)
   if (!product) notFound()
 
+  // Same category first, then the rest, so no product page is a dead end.
+  const others = (await getAllProducts()).filter((p) => p.id !== product.id)
+  const isSibling = (p: Product) => p.categoryId === product.categoryId
+  const related = [...others.filter(isSibling), ...others.filter((p) => !isSibling(p))].slice(0, 4)
+
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Collection', path: '/collection' },
+    ...(product.category
+      ? [{ name: product.category.trim(), path: `/collection/${slugify(product.category)}` }]
+      : []),
+    { name: product.name.trim(), path: `/products/${product.id}` },
+  ]
+
   const url = absoluteUrl(`/products/${product.id}`)
 
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     '@id': `${url}#product`,
-    name: product.name,
+    name: product.name.trim(),
     description: product.description || undefined,
     image: product.image ? [product.image] : undefined,
     category: product.category || undefined,
@@ -93,14 +87,10 @@ export default async function ProductDetailsPage({ params }: Props) {
       <JsonLd
         data={[
           productJsonLd,
-          breadcrumbJsonLd([
-            { name: 'Home', path: '/' },
-            { name: 'Collection', path: '/collection' },
-            { name: product.name, path: `/products/${product.id}` },
-          ]),
+          breadcrumbJsonLd(crumbs),
         ]}
       />
-      <ProductDetailsClient product={product} />
+      <ProductDetailsClient product={product} crumbs={crumbs} related={related} />
     </>
   )
 }

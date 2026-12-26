@@ -1,6 +1,7 @@
 import { createClient, EntryFieldTypes, Asset, EntrySkeletonType } from 'contentful';
 import { Product, PaginatedResponse } from '@/types/product';
 import { Category } from '@/types/category';
+import { slugify } from '@/lib/utils';
 
 function getClient() {
   const space = process.env.CONTENTFUL_SPACE_ID;
@@ -125,12 +126,37 @@ export async function getAllProducts(): Promise<Product[]> {
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
-  try {
-    const res = await getPaginatedProducts({ limit: 1, entryId: id });
-    return res.items[0] ?? null;
-  } catch {
-    return null;
+  // Errors propagate on purpose: swallowing them would cache a 404 for a real product.
+  const res = await getPaginatedProducts({ limit: 1, entryId: id });
+  return res.items[0] ?? null;
+}
+
+export type CollectionCategory = Category & { slug: string; products: Product[] }
+
+/**
+ * Categories that currently hold products, with clean URL slugs.
+ * Built from products, not getCategories(), because that returns [] on error
+ * and would turn a Contentful outage into cached 404s.
+ */
+export async function getCollectionCategories(): Promise<CollectionCategory[]> {
+  const [products, categories] = await Promise.all([getAllProducts(), getCategories()]);
+  const byId = new Map<string, CollectionCategory>();
+  for (const product of products) {
+    if (!product.categoryId || !product.category) continue;
+    const existing = byId.get(product.categoryId);
+    if (existing) {
+      existing.products.push(product);
+      continue;
+    }
+    byId.set(product.categoryId, {
+      id: product.categoryId,
+      name: product.category.trim(),
+      slug: slugify(product.category),
+      description: categories.find((c) => c.id === product.categoryId)?.description,
+      products: [product],
+    });
   }
+  return [...byId.values()];
 }
 
 export async function getCategories(): Promise<Category[]> {

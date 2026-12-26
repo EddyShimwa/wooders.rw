@@ -1,11 +1,14 @@
+import type { Metadata } from 'next'
 import { getCategories, getPaginatedProducts, getHero } from '@/lib/contentful'
 import { getApprovedTestimonialsServer } from '@/lib/api/serverTestimonials'
 import HomeClient from '@/components/HomeClient'
 import { Category } from '@/types/category'
 import { JsonLd } from '@/components/JsonLd'
-import { absoluteUrl } from '@/lib/seo'
+import { itemListJsonLd } from '@/lib/seo'
 
-export const revalidate = 21600 
+export const revalidate = 21600
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default async function Home() {
   const [categories, productsRes, hero, testimonialsRes] = await Promise.all([
@@ -26,17 +29,7 @@ export default async function Home() {
   return (
     <>
       <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          name: 'Featured handcrafted wooden pieces',
-          itemListElement: products.slice(0, 12).map((p, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            url: absoluteUrl(`/products/${p.id}`),
-            name: p.name,
-          })),
-        }}
+        data={itemListJsonLd(products.slice(0, 12), 'Featured handcrafted wooden pieces')}
       />
       <HomeClient
         initialCategories={categoriesWithProducts}

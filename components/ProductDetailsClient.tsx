@@ -2,56 +2,71 @@
 
 import Link from 'next/link'
 import { Header } from '@/components/Header'
-import { ArrowLeft, Package, Shield, Truck } from 'lucide-react'
+import { Package, Shield, Truck } from 'lucide-react'
 import { Product } from '@/types/product'
 import { getProductOrderLink } from '@/lib/whatsapp'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
 
-export function ProductDetailsClient({ product }: { product: Product }) {
+export function ProductDetailsClient({
+  product,
+  crumbs,
+  related,
+}: {
+  product: Product
+  crumbs: { name: string; path: string }[]
+  related: Product[]
+}) {
   return (
     <div className="min-h-screen">
       <Header />
 
       <div className="pt-24 pb-16">
         <div className="container mx-auto px-4 lg:px-6">
-          <Link
-            href="/collection"
-            className="mb-8 -ml-2 inline-flex items-center px-2 py-2 text-sm font-medium hover:underline"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to collection
-          </Link>
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-ink-soft">
+            <ol className="flex flex-wrap items-center gap-x-2">
+              {crumbs.map((crumb, i) => (
+                <li key={crumb.path} className="flex items-center gap-x-2">
+                  {i > 0 && <span aria-hidden="true">/</span>}
+                  {i < crumbs.length - 1 ? (
+                    <Link href={crumb.path} className="py-2 hover:text-ink hover:underline">
+                      {crumb.name}
+                    </Link>
+                  ) : (
+                    <span aria-current="page" className="py-2 text-ink">{crumb.name}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
 
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
+            {/* No entrance animation: it kept the main image invisible until JS loaded. */}
+            <div
               className="relative aspect-square overflow-hidden rounded-2xl bg-muted shadow-lg"
             >
-              <Image
-                src={product.image}
-                alt={`${product.name} - handcrafted ${product.category || 'wooden piece'} by Wooders, Kigali`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-                priority
-              />
-            </motion.div>
+              {product.image ? (
+                <Image
+                  src={product.image}
+                  alt={`${product.name.trim()} by Wooders, Kigali`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                  priority
+                />
+              ) : (
+                <span className="absolute inset-0 flex items-end p-4 text-sm text-ink-soft">
+                  Photograph pending
+                </span>
+              )}
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="space-y-8"
-            >
+            <div className="space-y-8">
               <div className="space-y-4">
                 <div className="inline-block px-3 py-1 bg-muted rounded-full text-sm font-medium">
                   {product.category}
                 </div>
                 <h1 className="text-4xl lg:text-5xl font-bold leading-tight">{product.name}</h1>
-                {product.price && (
+                {product.price > 0 && (
                   <p className="text-2xl font-bold text-primary">RWF {product.price.toLocaleString()}</p>
                 )}
               </div>
@@ -73,7 +88,9 @@ export function ProductDetailsClient({ product }: { product: Product }) {
                 </div>
                 <div className="text-center space-y-2">
                   <Truck className="h-6 w-6 mx-auto text-muted-foreground" />
-                  <p className="text-sm font-medium">Delivery available</p>
+                  <Link href="/delivery" className="block text-sm font-medium underline">
+                    Delivery across Rwanda
+                  </Link>
                 </div>
               </div>
 
@@ -88,8 +105,43 @@ export function ProductDetailsClient({ product }: { product: Product }) {
                 </svg>
                 Order via WhatsApp
               </a>
-            </motion.div>
+            </div>
           </div>
+
+          {related.length > 0 && (
+            <section className="mt-24" aria-labelledby="related-heading">
+              <h2 id="related-heading" className="font-display text-2xl font-semibold text-ink">
+                More from the workshop
+              </h2>
+              <ul className="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
+                {related.map((p) => (
+                  <li key={p.id}>
+                    <Link href={`/products/${p.id}`} className="group block">
+                      <span className="relative block aspect-[4/5] overflow-hidden bg-void-raised">
+                        {p.image && (
+                          <Image
+                            src={p.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 1024px) 50vw, 25vw"
+                            className="object-cover"
+                          />
+                        )}
+                      </span>
+                      <span className="mt-3 block text-sm font-medium text-ink group-hover:underline">
+                        {p.name.trim()}
+                      </span>
+                      {p.price > 0 && (
+                        <span className="font-instrument tabular mt-1 block text-[11px] text-ink-soft">
+                          RWF {p.price.toLocaleString('en-US')}
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </div>

@@ -95,7 +95,7 @@ export const ProductCard = memo(
           />
         </button>
 
-        <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-border pt-3">
+        <div className="card-meta mt-3 flex items-baseline justify-between gap-3 border-t border-border pt-3">
           <h3 className="truncate text-sm font-medium text-ink transition-colors duration-500 group-hover:text-nebula">
             <Link href={`/products/${product.id}`}>{product.name}</Link>
           </h3>
@@ -106,7 +106,7 @@ export const ProductCard = memo(
           </span>
         </div>
         {product.category ? (
-          <p className="mt-1 truncate text-[12px] text-ink-faint">{product.category}</p>
+          <p className="card-meta mt-1 truncate text-[12px] text-ink-faint">{product.category}</p>
         ) : null}
       </div>
     )

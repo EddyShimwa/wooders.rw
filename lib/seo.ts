@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://wooders.rw').replace(/\/+$/, '')
 
 export const SITE_NAME = 'Wooders Rwanda'
@@ -22,6 +24,56 @@ export function truncate(text: string, max = 158): string {
   const clean = text.replace(/\s+/g, ' ').trim()
   if (clean.length <= max) return clean
   return `${clean.slice(0, max - 1).replace(/\s+\S*$/, '')}…`
+}
+
+/** Next replaces a parent's openGraph wholesale, so every page needs the full set. */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = 'Handcrafted wooden furniture by Wooders, Kigali',
+}: {
+  title: string
+  description: string
+  path: string
+  image?: string
+  imageAlt?: string
+}): Metadata {
+  const socialTitle = `${title} | ${SITE_NAME}`
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: 'website',
+      locale: 'en_RW',
+      url: path,
+      siteName: SITE_NAME,
+      title: socialTitle,
+      description,
+      images: [{ url: image, alt: imageAlt }],
+    },
+    twitter: { card: 'summary_large_image', title: socialTitle, description, images: [image] },
+  }
+}
+
+/** A category with a single piece is near-duplicate of that product's page. */
+export const isIndexableCategory = (category: { products: unknown[] }) =>
+  category.products.length > 1
+
+export function itemListJsonLd(products: { id: string; name: string }[], name?: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    itemListElement: products.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: absoluteUrl(`/products/${p.id}`),
+      name: p.name.trim(),
+    })),
+  }
 }
 
 export function organizationJsonLd() {

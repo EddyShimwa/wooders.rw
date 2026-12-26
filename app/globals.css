@@ -256,4 +256,12 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
   }
+
+  /* Card text is cream for the dark home page; on white it was invisible. */
+  .legacy-light .card-meta {
+    --text-primary: 20 30% 12%;
+    --text-secondary: 20 15% 30%;
+    --text-tertiary: 20 10% 40%;
+    --nebula: var(--wood-medium);
+  }
 }

@@ -21,7 +21,6 @@ export async function GET(request: NextRequest) {
       _id: t._id,
       id: t._id?.toString(),
       name: t.name,
-      email: t.email,
       feedback: t.feedback,
       rating: t.rating,
       photo: t.photo,

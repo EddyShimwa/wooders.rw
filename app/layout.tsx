@@ -49,7 +49,6 @@ export const metadata: Metadata = {
     'wooden decor Rwanda',
     'Wooders Rwanda',
   ],
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'en_RW',

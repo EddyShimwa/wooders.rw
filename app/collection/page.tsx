@@ -1,30 +1,38 @@
 import CollectionClient from '@/components/CollectionClient'
 import { JsonLd } from '@/components/JsonLd'
-import { getPaginatedProducts } from '@/lib/contentful'
-import { absoluteUrl } from '@/lib/seo'
+import { getCollectionCategories, getPaginatedProducts } from '@/lib/contentful'
+import { breadcrumbJsonLd, itemListJsonLd, pageMetadata } from '@/lib/seo'
 
 export const revalidate = 21600
 
+export const metadata = pageMetadata({
+  title: 'Collection - Handcrafted Wooden Furniture & Decor',
+  description:
+    'Browse the full Wooders collection: handcrafted wooden furniture, shelves, mirrors, clocks and decor made by hand in Kigali, Rwanda. Prices in RWF, delivery across Rwanda.',
+  path: '/collection',
+})
+
 export default async function CollectionPage() {
-  const initialProducts = await getPaginatedProducts({ limit: 24 }).catch(() => undefined)
+  const [initialProducts, categories] = await Promise.all([
+    getPaginatedProducts({ limit: 24 }).catch(() => undefined),
+    getCollectionCategories().catch(() => []),
+  ])
 
   return (
     <>
-      {initialProducts && (
-        <JsonLd
-          data={{
-            '@context': 'https://schema.org',
-            '@type': 'ItemList',
-            itemListElement: initialProducts.items.map((p, i) => ({
-              '@type': 'ListItem',
-              position: i + 1,
-              url: absoluteUrl(`/products/${p.id}`),
-              name: p.name,
-            })),
-          }}
-        />
-      )}
-      <CollectionClient initialProducts={initialProducts} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Collection', path: '/collection' },
+          ]),
+          ...(initialProducts ? [itemListJsonLd(initialProducts.items)] : []),
+        ]}
+      />
+      <CollectionClient
+        initialProducts={initialProducts}
+        categories={categories.map(({ id, name, slug }) => ({ id, name, slug }))}
+      />
     </>
   )
 }

@@ -1,22 +1,28 @@
 import type { MetadataRoute } from 'next'
-import { getAllProducts } from '@/lib/contentful'
-import { absoluteUrl } from '@/lib/seo'
+import { getAllProducts, getCollectionCategories } from '@/lib/contentful'
+import { absoluteUrl, isIndexableCategory } from '@/lib/seo'
+import type { Product } from '@/types/product'
 
 export const revalidate = 21600
 
+const newest = (products: Product[]) =>
+  products.map((p) => p.updatedAt).filter(Boolean).sort().at(-1)
+
+// A Contentful error throws, so the last good sitemap keeps being served.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date()
-  const products = await getAllProducts().catch(() => [])
+  const [products, categories] = await Promise.all([getAllProducts(), getCollectionCategories()])
 
   return [
-    { url: absoluteUrl('/'), lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: absoluteUrl('/collection'), lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: absoluteUrl('/delivery'), lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: absoluteUrl('/'), lastModified: newest(products) },
+    { url: absoluteUrl('/collection'), lastModified: newest(products) },
+    { url: absoluteUrl('/delivery') },
+    ...categories.filter(isIndexableCategory).map((c) => ({
+      url: absoluteUrl(`/collection/${c.slug}`),
+      lastModified: newest(c.products),
+    })),
     ...products.map((p) => ({
       url: absoluteUrl(`/products/${p.id}`),
-      lastModified: p.updatedAt ? new Date(p.updatedAt) : now,
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
+      lastModified: p.updatedAt,
     })),
   ]
 }

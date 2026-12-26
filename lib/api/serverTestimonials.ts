@@ -24,10 +24,10 @@ export async function getApprovedTestimonialsServer({
       _id: t._id?.toString(),
       id: t._id?.toString(),
       name: t.name || 'Anonymous',
-      email: t.email,
       feedback: t.feedback,
       rating: t.rating,
-      photo: t.photo,
+      // Uploads are stored as base64; inlining them added ~490KB to the home HTML.
+      photo: t.photo?.startsWith('data:') ? `/api/testimonials/${t._id}/photo` : t.photo,
       status: t.status,
       createdAt: t.createdAt,
       updatedAt: t.updatedAt
